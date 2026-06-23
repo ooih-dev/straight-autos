@@ -6,10 +6,10 @@ import dynamic from 'next/dynamic'
 // ──────────────────────────────────────────────────────────────
 // KONFIGURATION
 // ──────────────────────────────────────────────────────────────
-const COUNTDOWN_DATE = '2026-08-15T20:00:00'
+const COUNTDOWN_DATE = '2026-07-31T19:00:00'
 
 // PLATZHALTER — von Nando vor Go-Live befüllen:
-// [TERMIN]        Konkretes Datum + Uhrzeit, z.B. "15. August 2026, 20:00 Uhr"
+// [TERMIN]        Konkretes Datum + Uhrzeit: "31. Juli 2026, 19:00 Uhr" — noch von Nando zu bestätigen
 // [NANDO_FOTO]    public/nando.jpg — echtes Foto von Nando hochladen
 // [TESTIMONIALS]  Drei echte O-Töne mit Vorname + Ort (Abschnitt weiter unten)
 // ──────────────────────────────────────────────────────────────
@@ -235,7 +235,7 @@ export default function MasterclassLanding() {
     },
     {
       q: 'Wann und wie findet die Masterclass statt?',
-      a: 'Die Masterclass findet live online statt. Das genaue Datum und den Zugangslink bekommst du nach deiner Anmeldung per E-Mail. [PLATZHALTER: Termin hier eintragen, z.B. "15. August 2026, 20:00 Uhr"]',
+      a: 'Die Masterclass findet live online statt, voraussichtlich am 31. Juli 2026 um 19:00 Uhr. Den genauen Zugangslink bekommst du nach deiner Anmeldung per E-Mail. [TERMIN — wird von Nando noch bestätigt]',
     },
     {
       q: 'Was ist Cannabis-Anbau in Deutschland rechtlich erlaubt?',
@@ -335,6 +335,22 @@ export default function MasterclassLanding() {
           <span>&#10003; 100% kostenlos</span>
           <span>&#10003; Legal in Deutschland</span>
           <span>&#10003; 25+ Jahre Erfahrung</span>
+        </div>
+
+        {/* [TERMIN] — dezenter Hero-Hinweis auf Starttermin */}
+        <div className="hero-animate-4 mb-6">
+          <a
+            href="#countdown"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm transition-colors hover:brightness-110"
+            style={{ background: '#1a1200', border: '1px solid #2e2000', color: 'var(--gold)', textDecoration: 'none' }}
+          >
+            <span style={{ fontSize: '0.85em' }}>&#128197;</span>
+            <span>
+              <span style={{ opacity: 0.7 }}>Starttermin:</span>{' '}
+              <span className="font-bold">31. Juli 2026, 19:00 Uhr</span>{' '}
+              <span style={{ fontSize: '0.8em', opacity: 0.55 }}>(noch zu bestätigen)</span>
+            </span>
+          </a>
         </div>
 
         <div className="hero-animate-5">
@@ -713,27 +729,30 @@ export default function MasterclassLanding() {
       {/* ── COUNTDOWN / VERKNAPPUNG ───────────────────────────────────── */}
       <section
         id="countdown"
-        className="px-4 py-16 text-center"
-        style={{ background: '#111', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
+        className="px-4 py-20 text-center"
+        style={{ background: '#111', borderTop: '2px solid #2e2000', borderBottom: '2px solid #2e2000' }}
       >
         <div className="max-w-2xl mx-auto">
           <GoldBadge>Begrenzte Platze</GoldBadge>
           <h2
-            className="mt-4 text-2xl md:text-4xl font-black uppercase mb-4"
+            className="mt-4 text-3xl md:text-5xl font-black uppercase mb-2"
             style={{ fontFamily: 'var(--font-display), sans-serif' }}
           >
-            Anmeldung endet bald
+            Die Masterclass startet in …
           </h2>
-          <MasterclassCountdown targetDate={COUNTDOWN_DATE} />
-          <p className="mt-6 text-base" style={{ color: '#ccc' }}>
-            Die Masterclass ist kostenlos. Die Platze sind begrenzt. Sichere dir deinen jetzt.
+          <p className="mb-8 text-base font-semibold uppercase tracking-widest" style={{ color: 'var(--gold)', opacity: 0.8 }}>
+            Bis es losgeht
           </p>
-          {/* ⚠️ PLATZHALTER: Konkreten Termin eintragen */}
-          <p className="mt-2 text-sm" style={{ color: '#555' }}>
-            Termin:{' '}
-            <span style={{ color: '#888' }}>
-              [PLATZHALTER: Datum und Uhrzeit eintragen, z.B. &quot;15. August 2026, 20:00 Uhr&quot;]
-            </span>
+          <MasterclassCountdown targetDate={COUNTDOWN_DATE} />
+          {/* [TERMIN] — 31. Juli 2026, 19:00 Uhr — noch von Nando zu bestätigen */}
+          <div className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl" style={{ background: '#1a1200', border: '1px solid #2e2000' }}>
+            <span style={{ fontSize: '1.1em' }}>&#128197;</span>
+            <span className="text-base font-bold" style={{ color: '#fff' }}>31. Juli 2026</span>
+            <span className="text-base font-bold" style={{ color: 'var(--gold)' }}>19:00 Uhr</span>
+            <span className="text-xs" style={{ color: '#666' }}>(Termin noch zu bestätigen)</span>
+          </div>
+          <p className="mt-4 text-base" style={{ color: '#ccc' }}>
+            Die Masterclass ist kostenlos. Die Platze sind begrenzt. Sichere dir deinen jetzt.
           </p>
           <div className="mt-8">
             <a
