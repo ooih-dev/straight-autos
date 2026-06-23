@@ -191,26 +191,32 @@ export default function MasterclassLanding() {
     },
   ]
 
-  const fears = [
+  // ICP-Szenarien — die typischen Anfängerfragen, die Nando live beantwortet
+  const icpScenarios = [
     {
-      icon: '😰',
-      title: 'Noch nie angebaut?',
-      text: 'Kein Problem. Nando fängt bei null an und führt dich Schritt für Schritt durch alles. Du brauchst keine Vorkenntnisse.',
+      icon: '🌿',
+      q: 'Meine Pflanze geht ein oder wird krank.',
+      text: 'Du schaust morgens rein und weißt nicht, was los ist. Blätter verfärben sich, hängen durch, und du hast keine Ahnung, was du falsch machst. Nando hat das selbst hundertmal erlebt und kennt jeden Fehler.',
     },
     {
-      icon: '⚖️',
-      title: 'Unsicher was das Gesetz erlaubt?',
-      text: 'Verständlich. Deswegen startet die Masterclass mit genau diesem Thema. Du verlässt sie mit klarer Orientierung.',
+      icon: '🌱',
+      q: 'Autoflower, Feminisiert, Hybrid — was soll ich kaufen?',
+      text: 'Der Sortendschungel ist real. Was passt zu dir als Anfänger? Was ist der echte Unterschied zwischen Autoflower und Feminisiert? In der Masterclass bekommst du eine klare Einordnung und konkrete Empfehlungen.',
     },
     {
       icon: '💸',
-      title: 'Angst, Geld zu verschwenden?',
-      text: 'Nando zeigt dir, was du wirklich brauchst und was überflüssig ist. Kein teures Setup, keine blinden Experimente.',
+      q: 'Brauche ich teures High-Class-Equipment?',
+      text: 'Nein. Nando zeigt dir, was du wirklich brauchst, was du dir sparen kannst und wie du mit überschaubarem Budget trotzdem gute Ergebnisse holst. Keine blinden Experimente mehr.',
     },
     {
-      icon: '🕐',
-      title: 'Keine Zeit für langes Recherchieren?',
-      text: 'Genau dafür ist diese Session da. Alles Wichtige in einer bis zwei Stunden, kompakt und direkt anwendbar.',
+      icon: '⏱️',
+      q: 'Wie lange dauert es bis zur Ernte — und wie viel kommt raus?',
+      text: 'Autoflower sind schnell, aber wie schnell? Und was ist eine realistische erste Ernte? Keine vagen Versprechen. Nando gibt dir echte Zahlen aus 25 Jahren Praxis.',
+    },
+    {
+      icon: '😤',
+      q: 'Du hast schon angebaut, aber das Ergebnis hat nicht gestimmt?',
+      text: 'Die Masterclass ist auch für dich. Nando geht auf die häufigsten Fehler ein, die selbst erfahrenere Grower immer wieder machen. Was sabotiert den Ertrag, und wie du es beim nächsten Mal anders machst.',
     },
   ]
 
@@ -220,20 +226,32 @@ export default function MasterclassLanding() {
       a: 'Ja, vollständig. Du meldest dich mit deiner E-Mail an und bekommst einen kostenlosen Zugangslink. Kein Haken, keine versteckten Kosten.',
     },
     {
+      q: 'Wie läuft die Masterclass ab? Ist das ein 1:1-Gespräch?',
+      a: 'Nein, kein Einzelgespräch. Die Masterclass ist eine kostenlose LIVE-Gruppen-Session — mehrere Teilnehmer gleichzeitig, ca. 2 bis 3 Stunden inkl. einer kurzen Pause. Du kannst Fragen live stellen und Nando beantwortet sie direkt. Das Format ist bewusst offen gehalten, damit wirklich jeder zu Wort kommen kann.',
+    },
+    {
       q: 'Für wen ist das gedacht?',
-      a: 'Für alle, die in Deutschland legal mit dem Anbau starten wollen und noch keine Erfahrung haben. Wenn du noch nie angebaut hast und nicht weißt, wo du anfangen sollst, ist das genau die richtige Session.',
+      a: 'Für alle, die in Deutschland legal mit dem Anbau starten wollen und noch keine Erfahrung haben. Und für alle, die schon angebaut haben, aber mit dem Ertrag nicht zufrieden waren oder denen etwas schiefgelaufen ist. Nando holt dich genau dort ab, wo du gerade stehst.',
     },
     {
       q: 'Wann und wie findet die Masterclass statt?',
       a: 'Die Masterclass findet live online statt. Das genaue Datum und den Zugangslink bekommst du nach deiner Anmeldung per E-Mail. [PLATZHALTER: Termin hier eintragen, z.B. "15. August 2026, 20:00 Uhr"]',
     },
     {
-      q: 'Ist Cannabis-Anbau in Deutschland überhaupt legal?',
+      q: 'Was ist Cannabis-Anbau in Deutschland rechtlich erlaubt?',
       a: 'Seit dem Cannabisgesetz (CanG), das im April 2024 in Kraft trat, dürfen Erwachsene in Deutschland bis zu 3 Cannabispflanzen für den persönlichen Eigenkonsum zu Hause anbauen. Nando erklärt in der Masterclass genau, welche Regeln gelten und worauf du achten musst.',
     },
     {
       q: 'Was brauche ich, um teilzunehmen?',
       a: 'Nur eine E-Mail-Adresse und ein Gerät mit Internetzugang. Mehr nicht. Kein Vorwissen, keine besondere Technik.',
+    },
+    {
+      q: 'Meine Pflanze stirbt — kann mir die Masterclass dabei helfen?',
+      a: 'Ja. Nando geht auf die häufigsten Wachstumsprobleme ein: Verfärbungen, hängende Blätter, Überdüngung, falsches Licht. Du lernst, woran du erkennst, was deiner Pflanze fehlt, und wie du es behebst, bevor es zu spät ist.',
+    },
+    {
+      q: 'Welche Sorte passt zu mir als Anfänger?',
+      a: 'Das ist eine der meistgestellten Fragen und genau darum widmet Nando ihr einen eigenen Block. Autoflower, Feminisiert, Hybrid — du bekommst eine klare Erklärung der Unterschiede und konkrete Empfehlungen für den Start.',
     },
     {
       q: 'Gibt es eine Aufzeichnung, wenn ich nicht live dabei sein kann?',
@@ -273,9 +291,17 @@ export default function MasterclassLanding() {
           />
         </div>
 
-        <div className="hero-animate-2 mb-4">
+        <div className="hero-animate-2 mb-2">
           <GoldBadge>Kostenlose Live-Masterclass</GoldBadge>
         </div>
+
+        {/* "Zum ersten Mal"-Angle — prominent und ehrlich */}
+        <p
+          className="hero-animate-2 mt-2 mb-4 text-sm font-semibold uppercase tracking-widest"
+          style={{ color: 'var(--gold)', opacity: 0.85, letterSpacing: '0.15em' }}
+        >
+          Zum allerersten Mal offentlich &mdash; sei live dabei.
+        </p>
 
         <h1
           className="hero-animate-2 text-5xl md:text-7xl lg:text-8xl font-black uppercase leading-none mb-4"
@@ -289,8 +315,8 @@ export default function MasterclassLanding() {
           className="hero-animate-3 mt-2 text-lg md:text-xl max-w-2xl leading-relaxed mb-8"
           style={{ color: '#ccc' }}
         >
-          Nando zeigt dir in einer kostenlosen Live-Session alles, was du als Anfänger wissen musst.
-          Von der Rechtslage bis zur ersten Ernte. Klar, direkt und ohne Umwege.
+          Nach 25+ Jahren teilt Nando zum allerersten Mal offentlich sein Wissen.
+          Von der Rechtslage bis zur ersten Ernte. Kostenlos, live und direkt.
         </p>
 
         <div className="hero-animate-3 w-full max-w-md mb-4">
@@ -318,7 +344,7 @@ export default function MasterclassLanding() {
         </div>
       </section>
 
-      {/* ── PROBLEM / ANGST ───────────────────────────────────────────── */}
+      {/* ── KOMMT DIR DAS BEKANNT VOR? (ICP-Angste / Anfanger-Fragen) ─── */}
       <section
         id="problem"
         className="px-4 py-20"
@@ -326,37 +352,40 @@ export default function MasterclassLanding() {
       >
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <GoldBadge>Kennst du das?</GoldBadge>
+            <GoldBadge>Erkennst du dich wieder?</GoldBadge>
             <h2
               className="mt-4 text-3xl md:text-5xl font-black uppercase"
               style={{ fontFamily: 'var(--font-display), sans-serif' }}
             >
-              Das hält dich zurück
+              Kommt dir das bekannt vor?
             </h2>
             <SectionDivider />
             <p className="mt-4 text-base max-w-xl mx-auto" style={{ color: '#888' }}>
-              Die meisten Anfänger haben dieselben Fragen und dieselben Ängste.
-              Genau darum geht es in dieser Masterclass.
+              Das sind die Fragen, die jeden Einsteiger beschäftigen.
+              Nando beantwortet sie live, konkret und ohne Umwege.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-5">
-            {fears.map((fear, i) => (
+            {icpScenarios.map((scenario, i) => (
               <div
                 key={i}
                 className="rounded-xl px-6 py-6 flex gap-4"
                 style={{ background: '#111', border: '1px solid #222' }}
               >
-                <span className="text-3xl flex-shrink-0">{fear.icon}</span>
+                <span className="text-3xl flex-shrink-0">{scenario.icon}</span>
                 <div>
-                  <h3 className="font-bold text-base mb-2" style={{ color: 'var(--gold)' }}>{fear.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#aaa' }}>{fear.text}</p>
+                  <h3 className="font-bold text-base mb-2" style={{ color: 'var(--gold)' }}>{scenario.q}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#aaa' }}>{scenario.text}</p>
                 </div>
               </div>
             ))}
           </div>
 
           <div className="mt-10 text-center">
+            <p className="text-base mb-6" style={{ color: '#888' }}>
+              Genau diese Fragen beantwortet Nando live. Anmelden. Zuhoren. Loslegen.
+            </p>
             <a
               href="#anmeldung"
               className="inline-block px-10 py-4 rounded-lg text-black font-black uppercase tracking-wider text-base transition-all duration-200 hover:brightness-110 active:scale-95"
@@ -375,7 +404,7 @@ export default function MasterclassLanding() {
 
       {/* ── WAS DU LERNST ─────────────────────────────────────────────── */}
       <section id="was-du-lernst" className="px-4 py-20 max-w-4xl mx-auto">
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <GoldBadge>Masterclass-Inhalte</GoldBadge>
           <h2
             className="mt-4 text-3xl md:text-5xl font-black uppercase"
@@ -385,8 +414,27 @@ export default function MasterclassLanding() {
           </h2>
           <SectionDivider />
           <p className="mt-4 text-base max-w-xl mx-auto" style={{ color: '#888' }}>
-            In einer bis zwei Stunden bekommst du alles, was du für deinen ersten erfolgreichen Grow brauchst.
+            Alles Wichtige kompakt in einer Session. Von der Rechtslage bis zur ersten Ernte.
           </p>
+        </div>
+
+        {/* Format-Info-Box: kein 1:1, Gruppen-Live-Session */}
+        <div
+          className="rounded-xl px-6 py-5 mb-8 flex flex-wrap gap-6 items-center justify-center"
+          style={{ background: '#111', border: '1px solid #2a2000' }}
+        >
+          {[
+            { icon: '🎥', label: 'LIVE', desc: 'Online in Echtzeit' },
+            { icon: '👥', label: 'Gruppen-Session', desc: 'Kein 1:1-Gespräch' },
+            { icon: '⏱️', label: 'Ca. 2-3 Stunden', desc: 'inkl. Pause' },
+            { icon: '💬', label: 'Live-Q&A', desc: 'Fragen direkt stellen' },
+          ].map((item, i) => (
+            <div key={i} className="flex flex-col items-center text-center min-w-[100px]">
+              <span className="text-2xl mb-1">{item.icon}</span>
+              <span className="font-bold text-sm" style={{ color: 'var(--gold)' }}>{item.label}</span>
+              <span className="text-xs mt-0.5" style={{ color: '#666' }}>{item.desc}</span>
+            </div>
+          ))}
         </div>
 
         <div className="grid md:grid-cols-2 gap-4">
@@ -416,6 +464,7 @@ export default function MasterclassLanding() {
                 className="rounded-2xl overflow-hidden relative animate-glow-border"
                 style={{ width: 200, height: 200, border: '2px solid var(--gold)' }}
               >
+                {/* [NANDO_FOTO] public/nando.jpg — echtes Foto eintragen */}
                 <Image
                   src="/nando.jpg"
                   alt="Gypsynando, dein Trainer"
@@ -437,16 +486,16 @@ export default function MasterclassLanding() {
               </p>
               <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#ccc' }}>
                 <p>
-                  Nando baut seit über 25 Jahren an. Was er in dieser Zeit gelernt hat, steht in keinem Buch.
+                  Nando baut seit uber 25 Jahren an. Was er in dieser Zeit gelernt hat, steht in keinem Buch.
                   Ihn interessiert nicht die Theorie, sondern was wirklich funktioniert.
                 </p>
                 <p>
-                  Mit Straight Autos hat er eine Marke aufgebaut, die Anfänger genau dort abholt, wo sie sind.
-                  Kein Fachjargon, kein Overcomplizieren. Nur das, was zählt.
+                  Mit Straight Autos hat er eine Marke aufgebaut, die Anfanger genau dort abholt, wo sie sind.
+                  Kein Fachjargon, kein Overcomplizieren. Nur das, was zahlt.
                 </p>
                 <p>
-                  In dieser Masterclass gibt Nando sein Wissen unverblümt weiter.
-                  Das ist die Session, die er sich selbst vor 25 Jahren gewünscht hätte.
+                  Zum allerersten Mal gibt Nando dieses Wissen in einer offentlichen Live-Session weiter.
+                  25 Jahre Erfahrung, eine Session. Das ist die Chance, die er sich selbst damals gewunscht hatte.
                 </p>
               </div>
 
@@ -467,10 +516,10 @@ export default function MasterclassLanding() {
                     className="text-3xl font-black"
                     style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
                   >
-                    100%
+                    1.&nbsp;Mal
                   </div>
                   <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
-                    Praxis-Fokus
+                    Offentliche Session
                   </div>
                 </div>
                 <div className="text-center">
@@ -478,10 +527,10 @@ export default function MasterclassLanding() {
                     className="text-3xl font-black"
                     style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
                   >
-                    1
+                    100%
                   </div>
                   <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
-                    Session. Alles drin.
+                    Praxis-Fokus
                   </div>
                 </div>
               </div>
@@ -507,16 +556,23 @@ export default function MasterclassLanding() {
           className="rounded-2xl px-8 py-8"
           style={{ background: '#111', border: '1px solid #2a2a2a' }}
         >
+          {/* Warum jetzt? — CanG 2024 + Unsicherheit in DE */}
+          <p className="text-base leading-relaxed mb-4" style={{ color: '#ccc' }}>
+            Das neue Cannabisgesetz (CanG) ist seit April 2024 in Kraft. Und trotzdem herrscht in Deutschland
+            viel Verwirrung daruber, was jetzt wirklich erlaubt ist und was nicht. Genau deshalb macht Nando
+            diese Masterclass: damit du nicht auf halbgares Halbwissen angewiesen bist, sondern weist, woran du bist.
+          </p>
+
           <p className="text-base leading-relaxed mb-6" style={{ color: '#ccc' }}>
-            Seit dem Cannabisgesetz (CanG), das am 1. April 2024 in Kraft trat, dürfen Erwachsene in Deutschland
-            zu Hause bis zu 3 Cannabispflanzen zum Eigenkonsum anbauen. Das Gesetz regelt klar, was erlaubt ist und was nicht.
+            Seit dem CanG durfen Erwachsene in Deutschland zu Hause bis zu 3 Cannabispflanzen zum Eigenkonsum
+            anbauen. Das Gesetz regelt klar, was erlaubt ist und was nicht.
           </p>
 
           <div className="grid sm:grid-cols-3 gap-4 mb-6">
             {[
               { icon: '🌿', label: 'Bis zu 3 Pflanzen', desc: 'Zuhause zum Eigenkonsum' },
               { icon: '📦', label: 'Bis zu 50 g', desc: 'Zu Hause besitzen' },
-              { icon: '🚶', label: 'Bis zu 25 g', desc: 'In der Öffentlichkeit' },
+              { icon: '🚶', label: 'Bis zu 25 g', desc: 'In der Offentlichkeit' },
             ].map((item, i) => (
               <div
                 key={i}
@@ -531,8 +587,8 @@ export default function MasterclassLanding() {
           </div>
 
           <p className="text-sm leading-relaxed" style={{ color: '#888' }}>
-            Nando erklärt in der Masterclass alle wichtigen Regeln verständlich und direkt. Damit du weißt, was du tust,
-            und keine unnötigen Risiken eingehst. Die Masterclass dient der Aufklärung und stellt keine Rechtsberatung dar.
+            Nando erklart in der Masterclass alle wichtigen Regeln verstandlich und direkt. Damit du weißt, was du tust,
+            und keine unnotigen Risiken eingehst. Die Masterclass dient der Aufklarung und stellt keine Rechtsberatung dar.
           </p>
         </div>
       </section>
@@ -560,7 +616,7 @@ export default function MasterclassLanding() {
             {[
               {
                 name: '[PLATZHALTER: Vorname, Ort]',
-                text: '[PLATZHALTER: Echter O-Ton des Teilnehmers, 2 bis 3 Sätze. Was hat ihm die Session gebracht? Konkret und persönlich, z.B. "Ich hatte keine Ahnung von... Dank Nando weiß ich jetzt..."]',
+                text: '[PLATZHALTER: Echter O-Ton des Teilnehmers, 2 bis 3 Satze. Was hat ihm die Session gebracht? Konkret und personlich, z.B. "Ich hatte keine Ahnung von... Dank Nando weiß ich jetzt..."]',
               },
               {
                 name: '[PLATZHALTER: Vorname, Ort]',
@@ -568,7 +624,7 @@ export default function MasterclassLanding() {
               },
               {
                 name: '[PLATZHALTER: Vorname, Ort]',
-                text: '[PLATZHALTER: Echter O-Ton. Kann kürzer sein, 1 bis 2 Sätze. Hauptsache authentisch und nicht wie Marketing.]',
+                text: '[PLATZHALTER: Echter O-Ton. Kann kurzer sein, 1 bis 2 Satze. Hauptsache authentisch und nicht wie Marketing.]',
               },
             ].map((t, i) => (
               <div
@@ -600,7 +656,7 @@ export default function MasterclassLanding() {
         style={{ background: '#111', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
       >
         <div className="max-w-2xl mx-auto">
-          <GoldBadge>Begrenzte Plätze</GoldBadge>
+          <GoldBadge>Begrenzte Platze</GoldBadge>
           <h2
             className="mt-4 text-2xl md:text-4xl font-black uppercase mb-4"
             style={{ fontFamily: 'var(--font-display), sans-serif' }}
@@ -609,7 +665,7 @@ export default function MasterclassLanding() {
           </h2>
           <MasterclassCountdown targetDate={COUNTDOWN_DATE} />
           <p className="mt-6 text-base" style={{ color: '#ccc' }}>
-            Die Masterclass ist kostenlos. Die Plätze sind begrenzt. Sichere dir deinen jetzt.
+            Die Masterclass ist kostenlos. Die Platze sind begrenzt. Sichere dir deinen jetzt.
           </p>
           {/* ⚠️ PLATZHALTER: Konkreten Termin eintragen */}
           <p className="mt-2 text-sm" style={{ color: '#555' }}>
@@ -648,7 +704,7 @@ export default function MasterclassLanding() {
               className="mt-4 text-3xl md:text-4xl font-black uppercase"
               style={{ fontFamily: 'var(--font-display), sans-serif' }}
             >
-              Häufige Fragen
+              Haufige Fragen
             </h2>
             <SectionDivider />
           </div>
@@ -692,7 +748,7 @@ export default function MasterclassLanding() {
             style={{ objectFit: 'contain' }}
           />
 
-          <GoldBadge>Kostenlos &middot; Begrenzte Plätze</GoldBadge>
+          <GoldBadge>Kostenlos &middot; Begrenzte Platze</GoldBadge>
           <h2
             className="mt-4 text-3xl md:text-5xl font-black uppercase mb-4"
             style={{ fontFamily: 'var(--font-display), sans-serif' }}
