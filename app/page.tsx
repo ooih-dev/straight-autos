@@ -295,12 +295,12 @@ export default function MasterclassLanding() {
           <GoldBadge>Kostenlose Live-Masterclass</GoldBadge>
         </div>
 
-        {/* Mission-Angle: "Zum allerersten Mal" + Nando als Überbringer, nicht Verkäufer */}
+        {/* Eyebrow: Nandos Kerngedanke — nach 25 Jahren wird es Zeit */}
         <p
           className="hero-animate-2 mt-2 mb-5 text-sm font-semibold uppercase tracking-widest"
           style={{ color: 'var(--gold)', opacity: 0.85, letterSpacing: '0.15em' }}
         >
-          Zum allerersten Mal öffentlich &mdash; sei live dabei.
+          Nach 25 Jahren Erfahrung wird es Zeit, dieses Wissen zu teilen.
         </p>
 
         <h1
@@ -323,8 +323,8 @@ export default function MasterclassLanding() {
           className="hero-animate-3 text-lg md:text-xl max-w-2xl leading-relaxed mb-8"
           style={{ color: '#ccc' }}
         >
-          25+ Jahre Erfahrung &mdash; zum allerersten Mal öffentlich geteilt.
-          Von der Rechtslage bis zur stolzen ersten Ernte. Kostenlos, live, direkt.
+          Was 25 Jahre Anbau wirklich bedeuten, teile ich jetzt zum allerersten Mal öffentlich.
+          Von der Rechtslage bis zur ersten stolzen Ernte.
         </p>
 
         <div className="hero-animate-3 w-full max-w-md mb-4">
