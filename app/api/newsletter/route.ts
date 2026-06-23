@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server'
 
 const BREVO_API_URL = 'https://api.brevo.com/v3'
-const WELCOME_CODE = 'WILLKOMMEN5'
-const GUIDE_URL = '/grow-guide.pdf'
 
 export async function POST(req: Request) {
   let email: string
+  let source: string
   try {
     const body = await req.json()
     email = (body.email ?? '').toString().trim()
+    source = (body.source ?? 'unknown').toString().trim()
   } catch {
     return NextResponse.json({ error: 'Bad request' }, { status: 400 })
   }
@@ -23,7 +23,6 @@ export async function POST(req: Request) {
     try {
       const listId = Number(process.env.BREVO_LIST_ID ?? 2)
 
-      // Add contact to Brevo list
       await fetch(`${BREVO_API_URL}/contacts`, {
         method: 'POST',
         headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
@@ -31,14 +30,13 @@ export async function POST(req: Request) {
           email,
           listIds: [listId],
           updateEnabled: true,
-          attributes: { WELCOME_CODE: WELCOME_CODE },
+          attributes: { SOURCE: source },
         }),
       })
 
-      // Send transactional welcome email
       const senderEmail = process.env.BREVO_SENDER_EMAIL ?? 'noreply@straight-autos.com'
       const senderName = process.env.BREVO_SENDER_NAME ?? 'Straight Autos'
-      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://straight-autos.vercel.app'
+      const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://straight-autos-masterclass.vercel.app'
 
       await fetch(`${BREVO_API_URL}/smtp/email`, {
         method: 'POST',
@@ -46,7 +44,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           sender: { email: senderEmail, name: senderName },
           to: [{ email }],
-          subject: 'Willkommen bei Straight Autos – dein Gutschein und Grow-Guide',
+          subject: 'Du bist angemeldet — Straight Autos Masterclass',
           htmlContent: `
 <!DOCTYPE html>
 <html>
@@ -54,26 +52,36 @@ export async function POST(req: Request) {
 <body style="margin:0;padding:0;background:#0a0a0a;">
 <div style="background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;padding:40px 20px;max-width:560px;margin:0 auto;">
   <div style="text-align:center;margin-bottom:32px;">
-    <img src="${siteUrl}/logo.jpg" alt="Straight Autos" style="height:80px;border-radius:8px;"/>
+    <img src="${siteUrl}/logo-transparent.png" alt="Straight Autos" style="height:80px;"/>
   </div>
-  <h1 style="color:#E0B23A;font-size:22px;text-align:center;font-weight:900;margin-bottom:8px;">Willkommen bei Straight Autos!</h1>
+  <h1 style="color:#E0B23A;font-size:22px;text-align:center;font-weight:900;margin-bottom:8px;">
+    Du bist dabei!
+  </h1>
   <p style="color:#aaa;text-align:center;font-size:14px;margin-bottom:32px;line-height:1.6;">
-    Danke fuer deine Anmeldung. Hier ist dein persönliches Willkommenspaket.
+    Deine Anmeldung zur kostenlosen Straight Autos Masterclass ist eingegangen.
   </p>
-  <div style="background:#161616;border:1px solid rgba(224,178,58,0.5);border-radius:12px;padding:28px;margin-bottom:24px;text-align:center;">
-    <p style="color:#888;font-size:11px;text-transform:uppercase;letter-spacing:2px;margin:0 0 12px;">Dein Gutschein-Code</p>
-    <div style="font-size:30px;font-weight:900;color:#E0B23A;letter-spacing:6px;margin-bottom:10px;">${WELCOME_CODE}</div>
-    <p style="color:#aaa;font-size:13px;margin:0;">5 Euro Rabatt auf deine erste Bestellung</p>
+  <div style="background:#161616;border:1px solid rgba(224,178,58,0.5);border-radius:12px;padding:28px;margin-bottom:24px;">
+    <p style="color:#888;font-size:11px;text-transform:uppercase;letter-spacing:2px;margin:0 0 12px;">
+      Was passiert als nächstes
+    </p>
+    <p style="color:#ccc;font-size:14px;line-height:1.7;margin:0;">
+      Kurz vor der Masterclass schicken wir dir den genauen Termin und den Zugangslink direkt an diese E-Mail-Adresse.
+      Schau also kurz in dein Postfach, wenn es soweit ist.
+    </p>
   </div>
-  <div style="text-align:center;margin-bottom:28px;">
-    <a href="${siteUrl}${GUIDE_URL}" style="display:inline-block;background:#E0B23A;color:#000;font-weight:900;text-decoration:none;padding:14px 32px;border-radius:8px;font-size:13px;text-transform:uppercase;letter-spacing:1px;">
-      Gratis Grow-Guide herunterladen
-    </a>
+  <div style="background:#161616;border-radius:12px;padding:24px;margin-bottom:24px;">
+    <p style="color:#E0B23A;font-size:13px;font-weight:700;margin:0 0 8px;">Was erwartet dich?</p>
+    <ul style="color:#aaa;font-size:13px;line-height:1.8;margin:0;padding-left:18px;">
+      <li>Rechtslage in Deutschland klar erklärt</li>
+      <li>Autoflower-Grundlagen von Anfang an</li>
+      <li>Auswahl, Kauf und Setup ohne Umwege</li>
+      <li>Eintopfen, Pflege und hohe Erträge</li>
+    </ul>
   </div>
   <hr style="border:none;border-top:1px solid #2a2a2a;margin:24px 0;"/>
   <p style="color:#555;font-size:11px;text-align:center;line-height:1.6;margin:0;">
-    Du erhältst diesen Newsletter, weil du dich auf straight-autos.vercel.app angemeldet hast.<br/>
-    Straight Autos by Gypsynando · Straight Genetics International
+    Du erhältst diese E-Mail, weil du dich auf straight-autos-masterclass.vercel.app angemeldet hast.<br/>
+    Straight Autos by Gypsynando &middot; Straight Genetics International
   </p>
 </div>
 </body>
@@ -82,20 +90,17 @@ export async function POST(req: Request) {
       })
     } catch (err) {
       console.error('[newsletter] Brevo error:', err)
-      // Do not fail the user-facing request if Brevo errors
     }
   } else {
-    // Fallback: log to console (visible in Vercel function logs) and try /tmp for local dev
-    console.log(`[newsletter] New signup: ${email} (BREVO_API_KEY not set — activate by adding key to Vercel env)`)
+    console.log(`[newsletter] Masterclass signup: ${email} | source: ${source} (BREVO_API_KEY not set)`)
     try {
-      // Dynamic import so this does not break on Vercel (where /tmp is ephemeral but writable)
       const { appendFileSync } = await import('fs')
-      const entry = JSON.stringify({ email, ts: new Date().toISOString() }) + '\n'
-      appendFileSync('/tmp/newsletter_emails.json', entry)
+      const entry = JSON.stringify({ email, source, ts: new Date().toISOString() }) + '\n'
+      appendFileSync('/tmp/masterclass_signups.json', entry)
     } catch {
-      // Silently ignore; /tmp may not be available in all environments
+      // /tmp may not be available in all environments
     }
   }
 
-  return NextResponse.json({ success: true, code: WELCOME_CODE, guideUrl: GUIDE_URL })
+  return NextResponse.json({ success: true })
 }

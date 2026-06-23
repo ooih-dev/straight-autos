@@ -3,32 +3,21 @@ import Image from 'next/image'
 import { useState } from 'react'
 import dynamic from 'next/dynamic'
 
-// ─── KONFIGURATION ─────────────────────────────────────────────────────────
-// Datum: Ende der Early-Bird-Anmeldung / Masterclass-Start
+// ──────────────────────────────────────────────────────────────
+// KONFIGURATION
+// ──────────────────────────────────────────────────────────────
 const COUNTDOWN_DATE = '2026-08-15T20:00:00'
-// Preise (Platzhalter ersetzen bevor Launch)
-const PREIS_FULL = '[PLATZHALTER Normalpreis, z.B. 297 €]'
-const PREIS_EARLYBIRD = '[PLATZHALTER Early-Bird, z.B. 197 €]'
-// ───────────────────────────────────────────────────────────────────────────
+
+// PLATZHALTER — von Nando vor Go-Live befüllen:
+// [TERMIN]        Konkretes Datum + Uhrzeit, z.B. "15. August 2026, 20:00 Uhr"
+// [NANDO_FOTO]    public/nando.jpg — echtes Foto von Nando hochladen
+// [TESTIMONIALS]  Drei echte O-Töne mit Vorname + Ort (Abschnitt weiter unten)
+// ──────────────────────────────────────────────────────────────
 
 const MasterclassCountdown = dynamic(
   () => import('@/components/MasterclassCountdown'),
   { ssr: false }
 )
-
-function SectionDivider() {
-  return (
-    <div
-      className="mx-auto my-2"
-      style={{
-        width: 60,
-        height: 3,
-        background: 'linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark))',
-        borderRadius: 2,
-      }}
-    />
-  )
-}
 
 function GoldBadge({ children }: { children: React.ReactNode }) {
   return (
@@ -41,14 +30,30 @@ function GoldBadge({ children }: { children: React.ReactNode }) {
   )
 }
 
-function EmailCapture({ position }: { position: string }) {
+function SectionDivider() {
+  return (
+    <div
+      className="mx-auto my-3"
+      style={{
+        width: 60,
+        height: 3,
+        background: 'linear-gradient(90deg, transparent, var(--gold), transparent)',
+        borderRadius: 2,
+      }}
+    />
+  )
+}
+
+function EmailCapture({ position, showDsgvo = true }: { position: string; showDsgvo?: boolean }) {
   const [email, setEmail] = useState('')
+  const [dsgvo, setDsgvo] = useState(false)
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [message, setMessage] = useState('')
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!email || !email.includes('@')) return
+    if (showDsgvo && !dsgvo) return
     setStatus('loading')
     try {
       const res = await fetch('/api/newsletter', {
@@ -58,28 +63,28 @@ function EmailCapture({ position }: { position: string }) {
       })
       if (res.ok) {
         setStatus('success')
-        setMessage('Du bist dabei! Wir melden uns mit allen Details.')
+        setMessage('Du bist dabei! Kurz vor der Masterclass schicken wir dir alle Details per E-Mail.')
       } else {
         setStatus('error')
-        setMessage('Etwas ist schiefgelaufen. Versuch es nochmal.')
+        setMessage('Etwas ist schiefgelaufen. Versuch es noch einmal.')
       }
     } catch {
       setStatus('error')
-      setMessage('Verbindungsfehler. Versuch es nochmal.')
+      setMessage('Verbindungsfehler. Versuch es noch einmal.')
     }
   }
 
   if (status === 'success') {
     return (
       <div
-        className="rounded-lg px-6 py-5 text-center"
+        className="rounded-xl px-6 py-6 text-center"
         style={{ background: '#161616', border: '1px solid var(--gold)' }}
       >
-        <div className="text-3xl mb-2">&#10003;</div>
+        <div className="text-4xl mb-3" style={{ color: 'var(--gold)' }}>&#10003;</div>
         <p className="font-bold text-lg" style={{ color: 'var(--gold)' }}>
           Anmeldung erfolgreich!
         </p>
-        <p className="mt-1 text-sm" style={{ color: '#aaa' }}>{message}</p>
+        <p className="mt-2 text-sm leading-relaxed" style={{ color: '#aaa' }}>{message}</p>
       </div>
     )
   }
@@ -95,182 +100,292 @@ function EmailCapture({ position }: { position: string }) {
           required
           disabled={status === 'loading'}
           className="flex-1 px-4 py-3 rounded-lg text-white text-sm outline-none"
-          style={{ background: '#1a1a1a', border: '1px solid #333' }}
+          style={{
+            background: '#1a1a1a',
+            border: '1px solid #333',
+            fontSize: '16px',
+          }}
         />
         <button
           type="submit"
-          disabled={status === 'loading'}
-          className="px-6 py-3 rounded-lg font-bold uppercase tracking-wider text-sm transition-all duration-200 hover:brightness-110 active:scale-95 disabled:opacity-60"
+          disabled={status === 'loading' || (showDsgvo && !dsgvo)}
+          className="px-6 py-3 rounded-lg font-black uppercase tracking-wider text-sm transition-all duration-200 hover:brightness-110 active:scale-95 disabled:opacity-60"
           style={{
-            background: 'var(--gold)',
+            background: 'linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark))',
             color: '#000',
             fontFamily: 'var(--font-display), sans-serif',
             letterSpacing: '0.1em',
             whiteSpace: 'nowrap',
+            boxShadow: '0 4px 20px rgba(224,178,58,0.35)',
           }}
         >
-          {status === 'loading' ? '...' : 'Jetzt anmelden'}
+          {status === 'loading' ? '...' : 'Kostenlos anmelden'}
         </button>
       </div>
+
+      {showDsgvo && (
+        <label className="flex items-start gap-3 mt-4 cursor-pointer text-left">
+          <input
+            type="checkbox"
+            checked={dsgvo}
+            onChange={(e) => setDsgvo(e.target.checked)}
+            required
+            className="mt-0.5 flex-shrink-0"
+            style={{ width: 16, height: 16, accentColor: '#E0B23A' }}
+          />
+          <span className="text-xs leading-relaxed" style={{ color: '#666' }}>
+            Ich stimme der Verarbeitung meiner E-Mail-Adresse zur Zusendung von Informationen
+            zur kostenlosen Masterclass zu. Details in der{' '}
+            <a
+              href="/datenschutz"
+              className="underline hover:text-white transition-colors"
+              style={{ color: '#888' }}
+            >
+              Datenschutzerklärung
+            </a>
+            . Abmeldung jederzeit möglich.
+          </span>
+        </label>
+      )}
+
       {status === 'error' && (
         <p className="mt-2 text-sm text-center" style={{ color: '#e74c3c' }}>{message}</p>
       )}
-      <p className="mt-3 text-xs text-center" style={{ color: '#666' }}>
-        Kein Spam. Keine Weitergabe. Abmeldung jederzeit.
-      </p>
+
+      {!showDsgvo && (
+        <p className="mt-2 text-xs text-center" style={{ color: '#555' }}>
+          Kein Spam. Keine Weitergabe.{' '}
+          <a href="/datenschutz" className="underline" style={{ color: '#666' }}>Datenschutz</a>
+        </p>
+      )}
     </form>
   )
 }
 
 export default function MasterclassLanding() {
+
   const learningPoints = [
-    '[PLATZHALTER: Was Teilnehmer lernen, z.B. "Wie du als Anfanger ab dem ersten Grow erntetest"]',
-    '[PLATZHALTER: z.B. "Die 3 haufigsten Fehler beim Autoflower-Grow und wie du sie vermeidest"]',
-    '[PLATZHALTER: z.B. "Welches Setup du wirklich brauchst, ohne Geld zu verschwenden"]',
-    '[PLATZHALTER: z.B. "Genetik-Auswahl: Welche Sorten fur welchen Grow-Typ passen"]',
-    '[PLATZHALTER: z.B. "Nahrstoffe, Licht und VPD fur maximale Ertrage erklaren"]',
-    '[PLATZHALTER: z.B. "Meine personliche Grow-Routine, Schritt fur Schritt"]',
+    {
+      icon: '⚖️',
+      text: 'Rechtslage in Deutschland klar erklärt: was du darfst, was nicht, und wie du auf der sicheren Seite bleibst.',
+    },
+    {
+      icon: '🌱',
+      text: 'Autoflower-Grundlagen von null: warum Autos ideal für Anfänger sind und welche Sorte zu dir passt.',
+    },
+    {
+      icon: '🛒',
+      text: 'Auswahl und Kauf: welche Ausrüstung du wirklich brauchst und was du dir sparen kannst.',
+    },
+    {
+      icon: '🪴',
+      text: 'Eintopfen Schritt für Schritt: die ersten Wochen, die über Erfolg oder Misserfolg entscheiden.',
+    },
+    {
+      icon: '💧',
+      text: 'Pflege und Hege im Alltag: Licht, Wasser, Nährstoffe so erklärt, dass du nichts mehr vergisst.',
+    },
+    {
+      icon: '🏆',
+      text: 'Nandos Techniken für hohe Erträge: was nach 25 Jahren Erfahrung wirklich den Unterschied macht.',
+    },
   ]
 
-  const targetGroups = [
-    { icon: '🌱', label: 'Einsteiger', desc: '[PLATZHALTER: Wer noch nie angebaut hat und strukturiert starten will]' },
-    { icon: '📈', label: 'Fortgeschrittene', desc: '[PLATZHALTER: Wer schon wachst, aber Ertrag und Qualitat steigern mochte]' },
-    { icon: '🔬', label: 'Genetik-Fans', desc: '[PLATZHALTER: Wer die Unterschiede zwischen Sorten wirklich verstehen will]' },
-    { icon: '🏆', label: 'Ehrgeizige', desc: '[PLATZHALTER: Wer den nachsten Level in seinem Grow-Game erreichen will]' },
-  ]
-
-  const ablaufSteps = [
-    { step: '01', title: '[PLATZHALTER: Format, z.B. Live-Session oder Video-Kurs]', desc: '[PLATZHALTER: Beschreibung des Formats]' },
-    { step: '02', title: '[PLATZHALTER: Datum oder Termin]', desc: '[PLATZHALTER: Wann findet es statt, wie lang, welche Zeiten]' },
-    { step: '03', title: '[PLATZHALTER: Besonderheit, z.B. Q&A, Community, Material]', desc: '[PLATZHALTER: Was ist inbegriffen]' },
-    { step: '04', title: '[PLATZHALTER: Bonus oder Zusatz]', desc: '[PLATZHALTER: z.B. Grow-Guide PDF, Discord-Zugang, Follow-Up]' },
+  const fears = [
+    {
+      icon: '😰',
+      title: 'Noch nie angebaut?',
+      text: 'Kein Problem. Nando fängt bei null an und führt dich Schritt für Schritt durch alles. Du brauchst keine Vorkenntnisse.',
+    },
+    {
+      icon: '⚖️',
+      title: 'Unsicher was das Gesetz erlaubt?',
+      text: 'Verständlich. Deswegen startet die Masterclass mit genau diesem Thema. Du verlässt sie mit klarer Orientierung.',
+    },
+    {
+      icon: '💸',
+      title: 'Angst, Geld zu verschwenden?',
+      text: 'Nando zeigt dir, was du wirklich brauchst und was überflüssig ist. Kein teures Setup, keine blinden Experimente.',
+    },
+    {
+      icon: '🕐',
+      title: 'Keine Zeit für langes Recherchieren?',
+      text: 'Genau dafür ist diese Session da. Alles Wichtige in einer bis zwei Stunden, kompakt und direkt anwendbar.',
+    },
   ]
 
   const faqs = [
     {
-      q: '[PLATZHALTER: Frage 1, z.B. "Fur wen ist die Masterclass geeignet?"]',
-      a: '[PLATZHALTER: Antwort 1]',
+      q: 'Ist die Masterclass wirklich kostenlos?',
+      a: 'Ja, vollständig. Du meldest dich mit deiner E-Mail an und bekommst einen kostenlosen Zugangslink. Kein Haken, keine versteckten Kosten.',
     },
     {
-      q: '[PLATZHALTER: Frage 2, z.B. "Wann und wo findet die Masterclass statt?"]',
-      a: '[PLATZHALTER: Antwort 2]',
+      q: 'Für wen ist das gedacht?',
+      a: 'Für alle, die in Deutschland legal mit dem Anbau starten wollen und noch keine Erfahrung haben. Wenn du noch nie angebaut hast und nicht weißt, wo du anfangen sollst, ist das genau die richtige Session.',
     },
     {
-      q: '[PLATZHALTER: Frage 3, z.B. "Gibt es eine Geldback-Garantie?"]',
-      a: '[PLATZHALTER: Antwort 3, z.B. "Ja, 30 Tage Geldback ohne Fragen"]',
+      q: 'Wann und wie findet die Masterclass statt?',
+      a: 'Die Masterclass findet live online statt. Das genaue Datum und den Zugangslink bekommst du nach deiner Anmeldung per E-Mail. [PLATZHALTER: Termin hier eintragen, z.B. "15. August 2026, 20:00 Uhr"]',
     },
     {
-      q: '[PLATZHALTER: Frage 4, z.B. "Was brauche ich um teilzunehmen?"]',
-      a: '[PLATZHALTER: Antwort 4]',
+      q: 'Ist Cannabis-Anbau in Deutschland überhaupt legal?',
+      a: 'Seit dem Cannabisgesetz (CanG), das im April 2024 in Kraft trat, dürfen Erwachsene in Deutschland bis zu 3 Cannabispflanzen für den persönlichen Eigenkonsum zu Hause anbauen. Nando erklärt in der Masterclass genau, welche Regeln gelten und worauf du achten musst.',
     },
     {
-      q: '[PLATZHALTER: Frage 5, z.B. "Gibt es eine Aufzeichnung?"]',
-      a: '[PLATZHALTER: Antwort 5]',
+      q: 'Was brauche ich, um teilzunehmen?',
+      a: 'Nur eine E-Mail-Adresse und ein Gerät mit Internetzugang. Mehr nicht. Kein Vorwissen, keine besondere Technik.',
+    },
+    {
+      q: 'Gibt es eine Aufzeichnung, wenn ich nicht live dabei sein kann?',
+      a: '[PLATZHALTER: Nando entscheidet ob eine Aufzeichnung verfügbar sein wird. Empfehlung: "Für alle angemeldeten Teilnehmer planen wir eine Aufzeichnung. Live ist aber empfohlen, da es eine Q&A-Runde gibt."]',
     },
   ]
 
   return (
     <div style={{ background: 'var(--black)', minHeight: '100vh', color: '#fff' }}>
 
-      {/* HERO */}
+      {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section
         id="hero"
-        className="relative flex flex-col items-center justify-center text-center px-4 py-20"
+        className="relative flex flex-col items-center justify-center text-center px-4 pt-12 pb-20"
         style={{
           background: 'radial-gradient(ellipse at 50% 0%, #1a1400 0%, var(--black) 70%)',
-          borderBottom: '1px solid #1a1a1a',
-          minHeight: '92vh',
+          minHeight: '100vh',
         }}
       >
-        <div style={{ height: 3, position: 'absolute', top: 0, left: 0, right: 0, background: 'linear-gradient(90deg, transparent, var(--gold), transparent)' }} />
+        <div style={{
+          height: 3,
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          background: 'linear-gradient(90deg, transparent, var(--gold), transparent)',
+        }} />
 
-        <Image
-          src="/logo-transparent.png"
-          alt="Straight Autos"
-          width={120}
-          height={120}
-          style={{ objectFit: 'contain' }}
-          priority
-        />
+        <div className="hero-animate-1 mb-6">
+          <Image
+            src="/logo-transparent.png"
+            alt="Straight Autos"
+            width={100}
+            height={100}
+            style={{ objectFit: 'contain' }}
+            priority
+          />
+        </div>
 
-        <div className="mt-6 mb-3">
-          <GoldBadge>Masterclass 2026</GoldBadge>
+        <div className="hero-animate-2 mb-4">
+          <GoldBadge>Kostenlose Live-Masterclass</GoldBadge>
         </div>
 
         <h1
-          className="text-5xl md:text-7xl lg:text-8xl font-black uppercase leading-none mt-4"
+          className="hero-animate-2 text-5xl md:text-7xl lg:text-8xl font-black uppercase leading-none mb-4"
           style={{ fontFamily: 'var(--font-display), sans-serif', letterSpacing: '0.02em' }}
         >
-          [PLATZHALTER
-          <br />
-          <span style={{ color: 'var(--gold)' }}>HEADLINE]</span>
+          Legal Cannabis<br />
+          <span className="text-gold-gradient">anbauen in Deutschland.</span>
         </h1>
 
-        <p className="mt-6 text-lg md:text-xl max-w-2xl leading-relaxed" style={{ color: '#ccc' }}>
-          [PLATZHALTER Sub-Headline: ca. 1-2 Satze, z.B. &quot;Gypsynando zeigt dir genau, wie du als Anfanger deinen ersten Autoflower erfolgreich aufziehst und dabei keine Zeit und kein Geld verschwendest.&quot;]
+        <p
+          className="hero-animate-3 mt-2 text-lg md:text-xl max-w-2xl leading-relaxed mb-8"
+          style={{ color: '#ccc' }}
+        >
+          Nando zeigt dir in einer kostenlosen Live-Session alles, was du als Anfänger wissen musst.
+          Von der Rechtslage bis zur ersten Ernte. Klar, direkt und ohne Umwege.
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
-          <a
-            href="#anmeldung"
-            className="px-10 py-4 rounded-lg text-black font-black uppercase tracking-wider text-lg transition-all duration-200 hover:brightness-110 active:scale-95"
-            style={{
-              background: 'linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark))',
-              fontFamily: 'var(--font-display), sans-serif',
-              letterSpacing: '0.1em',
-              boxShadow: '0 4px 24px rgba(224,178,58,0.3)',
-            }}
-          >
-            Jetzt anmelden
-          </a>
+        <div className="hero-animate-3 w-full max-w-md mb-4">
+          <EmailCapture position="hero" showDsgvo={false} />
+        </div>
+
+        <div className="hero-animate-4 flex gap-6 justify-center flex-wrap text-sm mb-6" style={{ color: '#888' }}>
+          <span>&#10003; 100% kostenlos</span>
+          <span>&#10003; Legal in Deutschland</span>
+          <span>&#10003; 25+ Jahre Erfahrung</span>
+        </div>
+
+        <div className="hero-animate-5">
           <a
             href="#was-du-lernst"
-            className="px-6 py-4 rounded-lg font-bold uppercase tracking-wider text-sm transition-all duration-200 hover:bg-white/10"
-            style={{ border: '1px solid #333', letterSpacing: '0.1em' }}
+            className="text-xs uppercase tracking-widest transition-colors hover:text-white"
+            style={{ color: '#555' }}
           >
             Mehr erfahren
           </a>
         </div>
 
-        <div className="mt-12 flex gap-8 justify-center flex-wrap text-sm" style={{ color: '#888' }}>
-          <span>&#10003; [PLATZHALTER Vorteil 1]</span>
-          <span>&#10003; [PLATZHALTER Vorteil 2]</span>
-          <span>&#10003; [PLATZHALTER Vorteil 3]</span>
-        </div>
-
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center">
-          <div className="w-px h-8" style={{ background: 'linear-gradient(to bottom, var(--gold), transparent)' }} />
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hero-scroll-indicator">
+          <div className="w-px h-8 mx-auto" style={{ background: 'linear-gradient(to bottom, var(--gold), transparent)' }} />
         </div>
       </section>
 
-      {/* COUNTDOWN */}
+      {/* ── PROBLEM / ANGST ───────────────────────────────────────────── */}
       <section
-        id="countdown"
-        className="px-4 py-14 text-center"
-        style={{ background: '#0d0d0d', borderBottom: '1px solid #1a1a1a' }}
+        id="problem"
+        className="px-4 py-20"
+        style={{ background: '#0d0d0d', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
       >
-        <p className="text-sm uppercase tracking-widest mb-2" style={{ color: 'var(--gold)' }}>
-          Early-Bird endet in
-        </p>
-        <MasterclassCountdown targetDate={COUNTDOWN_DATE} />
-        <p className="mt-6 text-sm" style={{ color: '#666' }}>
-          [PLATZHALTER: Konkreter Termin der Masterclass, z.B. &quot;15. August 2026, 20:00 Uhr&quot;]
-        </p>
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <GoldBadge>Kennst du das?</GoldBadge>
+            <h2
+              className="mt-4 text-3xl md:text-5xl font-black uppercase"
+              style={{ fontFamily: 'var(--font-display), sans-serif' }}
+            >
+              Das hält dich zurück
+            </h2>
+            <SectionDivider />
+            <p className="mt-4 text-base max-w-xl mx-auto" style={{ color: '#888' }}>
+              Die meisten Anfänger haben dieselben Fragen und dieselben Ängste.
+              Genau darum geht es in dieser Masterclass.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-5">
+            {fears.map((fear, i) => (
+              <div
+                key={i}
+                className="rounded-xl px-6 py-6 flex gap-4"
+                style={{ background: '#111', border: '1px solid #222' }}
+              >
+                <span className="text-3xl flex-shrink-0">{fear.icon}</span>
+                <div>
+                  <h3 className="font-bold text-base mb-2" style={{ color: 'var(--gold)' }}>{fear.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#aaa' }}>{fear.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <a
+              href="#anmeldung"
+              className="inline-block px-10 py-4 rounded-lg text-black font-black uppercase tracking-wider text-base transition-all duration-200 hover:brightness-110 active:scale-95"
+              style={{
+                background: 'linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark))',
+                fontFamily: 'var(--font-display), sans-serif',
+                letterSpacing: '0.1em',
+                boxShadow: '0 4px 24px rgba(224,178,58,0.3)',
+              }}
+            >
+              Kostenlos anmelden
+            </a>
+          </div>
+        </div>
       </section>
 
-      {/* WAS DU LERNST */}
+      {/* ── WAS DU LERNST ─────────────────────────────────────────────── */}
       <section id="was-du-lernst" className="px-4 py-20 max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <GoldBadge>Inhalte</GoldBadge>
+          <GoldBadge>Masterclass-Inhalte</GoldBadge>
           <h2
             className="mt-4 text-3xl md:text-5xl font-black uppercase"
             style={{ fontFamily: 'var(--font-display), sans-serif' }}
           >
-            Was du lernst
+            Das lernst du
           </h2>
           <SectionDivider />
-          <p className="mt-4 text-base" style={{ color: '#888' }}>
-            [PLATZHALTER: 1-2 Satze Intro zum Kurs-Inhalt]
+          <p className="mt-4 text-base max-w-xl mx-auto" style={{ color: '#888' }}>
+            In einer bis zwei Stunden bekommst du alles, was du für deinen ersten erfolgreichen Grow brauchst.
           </p>
         </div>
 
@@ -278,188 +393,249 @@ export default function MasterclassLanding() {
           {learningPoints.map((point, i) => (
             <div
               key={i}
-              className="flex gap-4 items-start rounded-lg px-5 py-4"
+              className="flex gap-4 items-start rounded-xl px-5 py-5"
               style={{ background: '#111', border: '1px solid #1e1e1e' }}
             >
-              <span className="text-xl flex-shrink-0 mt-0.5" style={{ color: 'var(--gold)' }}>&#10003;</span>
-              <span className="text-sm leading-relaxed" style={{ color: '#ccc' }}>{point}</span>
+              <span className="text-2xl flex-shrink-0">{point.icon}</span>
+              <span className="text-sm leading-relaxed" style={{ color: '#ccc' }}>{point.text}</span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* FUR WEN */}
+      {/* ── ÜBER NANDO ────────────────────────────────────────────────── */}
       <section
-        id="fuer-wen"
+        id="ueber-nando"
         className="px-4 py-20"
         style={{ background: '#0d0d0d', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
       >
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <GoldBadge>Zielgruppe</GoldBadge>
-            <h2
-              className="mt-4 text-3xl md:text-5xl font-black uppercase"
-              style={{ fontFamily: 'var(--font-display), sans-serif' }}
-            >
-              Fur wen ist das?
-            </h2>
-            <SectionDivider />
-          </div>
-
-          <div className="grid sm:grid-cols-2 gap-6">
-            {targetGroups.map((tg, i) => (
+          <div className="flex flex-col md:flex-row gap-10 items-center">
+            <div className="flex-shrink-0">
               <div
-                key={i}
-                className="rounded-xl px-6 py-6"
-                style={{ background: '#111', border: '1px solid #222' }}
+                className="rounded-2xl overflow-hidden relative animate-glow-border"
+                style={{ width: 200, height: 200, border: '2px solid var(--gold)' }}
               >
-                <div className="text-3xl mb-3">{tg.icon}</div>
-                <h3 className="font-bold text-lg mb-2" style={{ color: 'var(--gold)' }}>{tg.label}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#aaa' }}>{tg.desc}</p>
+                <Image
+                  src="/nando.jpg"
+                  alt="Gypsynando, dein Trainer"
+                  fill
+                  style={{ objectFit: 'cover' }}
+                />
               </div>
-            ))}
-          </div>
-
-          <div
-            className="mt-10 rounded-xl px-6 py-5"
-            style={{ background: '#1a1400', border: '1px solid var(--gold-dark)' }}
-          >
-            <p className="text-sm font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--gold)' }}>
-              Nicht fur dich wenn:
-            </p>
-            <p className="text-sm" style={{ color: '#888' }}>
-              [PLATZHALTER: Wer die Masterclass NICHT kaufen sollte, z.B. &quot;du schon uber 10 erfolgreiche Grows hast&quot;]
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* UBER MICH */}
-      <section id="ueber-mich" className="px-4 py-20 max-w-4xl mx-auto">
-        <div className="flex flex-col md:flex-row gap-10 items-center">
-          <div className="flex-shrink-0">
-            <div
-              className="rounded-2xl overflow-hidden relative"
-              style={{ width: 200, height: 200, border: '2px solid var(--gold)' }}
-            >
-              <Image
-                src="/nando.jpg"
-                alt="Gypsynando, Founder Straight Autos"
-                fill
-                style={{ objectFit: 'cover' }}
-              />
             </div>
-          </div>
-          <div>
-            <GoldBadge>Dein Trainer</GoldBadge>
-            <h2
-              className="mt-4 text-3xl md:text-4xl font-black uppercase"
-              style={{ fontFamily: 'var(--font-display), sans-serif' }}
-            >
-              Gypsynando
-            </h2>
-            <p className="text-sm uppercase tracking-wider mt-1 mb-4" style={{ color: 'var(--gold)' }}>
-              Founder, Straight Autos
-            </p>
-            <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#ccc' }}>
-              <p>
-                [PLATZHALTER: Nandos Story, ca. 3-4 Satze. Woher kommt er, wie hat er angefangen, was macht ihn besonders. Authentischer Ton, keine Marketing-Floskeln.]
-              </p>
-              <p>
-                [PLATZHALTER: Was er aufgebaut hat, seine Erfahrung, Zahlen wenn moglich, z.B. &quot;X Grows, X Jahre Erfahrung, X Community-Mitglieder&quot;]
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ABLAUF */}
-      <section
-        id="ablauf"
-        className="px-4 py-20"
-        style={{ background: '#0d0d0d', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
-      >
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <GoldBadge>Format</GoldBadge>
-            <h2
-              className="mt-4 text-3xl md:text-5xl font-black uppercase"
-              style={{ fontFamily: 'var(--font-display), sans-serif' }}
-            >
-              So lauft es ab
-            </h2>
-            <SectionDivider />
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {ablaufSteps.map((step, i) => (
-              <div
-                key={i}
-                className="rounded-xl px-6 py-6"
-                style={{ background: '#111', border: '1px solid #222' }}
+            <div>
+              <GoldBadge>Dein Trainer</GoldBadge>
+              <h2
+                className="mt-4 text-3xl md:text-4xl font-black uppercase"
+                style={{ fontFamily: 'var(--font-display), sans-serif' }}
               >
-                <div
-                  className="text-4xl font-black mb-3"
-                  style={{ color: '#222', fontFamily: 'var(--font-display), sans-serif' }}
-                >
-                  {step.step}
+                Gypsynando
+              </h2>
+              <p className="text-sm uppercase tracking-wider mt-1 mb-4" style={{ color: 'var(--gold)' }}>
+                Founder Straight Autos &middot; 25+ Jahre Grow-Erfahrung
+              </p>
+              <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#ccc' }}>
+                <p>
+                  Nando baut seit über 25 Jahren an. Was er in dieser Zeit gelernt hat, steht in keinem Buch.
+                  Ihn interessiert nicht die Theorie, sondern was wirklich funktioniert.
+                </p>
+                <p>
+                  Mit Straight Autos hat er eine Marke aufgebaut, die Anfänger genau dort abholt, wo sie sind.
+                  Kein Fachjargon, kein Overcomplizieren. Nur das, was zählt.
+                </p>
+                <p>
+                  In dieser Masterclass gibt Nando sein Wissen unverblümt weiter.
+                  Das ist die Session, die er sich selbst vor 25 Jahren gewünscht hätte.
+                </p>
+              </div>
+
+              <div className="flex gap-8 mt-6">
+                <div className="text-center">
+                  <div
+                    className="text-3xl font-black"
+                    style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
+                  >
+                    25+
+                  </div>
+                  <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
+                    Jahre Erfahrung
+                  </div>
                 </div>
-                <h3 className="font-bold text-base mb-2" style={{ color: 'var(--gold)' }}>{step.title}</h3>
-                <p className="text-sm" style={{ color: '#888' }}>{step.desc}</p>
+                <div className="text-center">
+                  <div
+                    className="text-3xl font-black"
+                    style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
+                  >
+                    100%
+                  </div>
+                  <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
+                    Praxis-Fokus
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div
+                    className="text-3xl font-black"
+                    style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
+                  >
+                    1
+                  </div>
+                  <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
+                    Session. Alles drin.
+                  </div>
+                </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* PREIS + ANMELDUNG */}
-      <section id="anmeldung" className="px-4 py-20 max-w-2xl mx-auto text-center">
-        <GoldBadge>Early Bird</GoldBadge>
-        <h2
-          className="mt-4 text-3xl md:text-5xl font-black uppercase"
-          style={{ fontFamily: 'var(--font-display), sans-serif' }}
-        >
-          Jetzt anmelden
-        </h2>
-        <SectionDivider />
+      {/* ── RECHT / SICHERHEIT ────────────────────────────────────────── */}
+      <section id="recht" className="px-4 py-20 max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <GoldBadge>Rechtslage Deutschland</GoldBadge>
+          <h2
+            className="mt-4 text-3xl md:text-5xl font-black uppercase"
+            style={{ fontFamily: 'var(--font-display), sans-serif' }}
+          >
+            Ist das alles legal?
+          </h2>
+          <SectionDivider />
+        </div>
 
         <div
-          className="mt-10 rounded-2xl px-8 py-10"
-          style={{ background: '#111', border: '2px solid var(--gold)' }}
+          className="rounded-2xl px-8 py-8"
+          style={{ background: '#111', border: '1px solid #2a2a2a' }}
         >
-          <div className="mb-2">
-            <span className="text-sm line-through" style={{ color: '#555' }}>
-              Normalpreis: {PREIS_FULL}
-            </span>
-          </div>
-          <div
-            className="text-5xl md:text-6xl font-black mb-2"
-            style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
-          >
-            {PREIS_EARLYBIRD}
-          </div>
-          <p className="text-sm mb-8" style={{ color: '#888' }}>
-            [PLATZHALTER: Was ist inbegriffen, z.B. &quot;inkl. Workbook, Discord-Zugang, 30 Tage Geldback&quot;]
+          <p className="text-base leading-relaxed mb-6" style={{ color: '#ccc' }}>
+            Seit dem Cannabisgesetz (CanG), das am 1. April 2024 in Kraft trat, dürfen Erwachsene in Deutschland
+            zu Hause bis zu 3 Cannabispflanzen zum Eigenkonsum anbauen. Das Gesetz regelt klar, was erlaubt ist und was nicht.
           </p>
 
-          <EmailCapture position="main" />
-
-          <div className="mt-8 grid grid-cols-3 gap-4 text-center">
+          <div className="grid sm:grid-cols-3 gap-4 mb-6">
             {[
-              { icon: '🔒', label: '[PLATZHALTER Sicherheit]' },
-              { icon: '↩️', label: '[PLATZHALTER Garantie]' },
-              { icon: '⚡', label: '[PLATZHALTER Zugang]' },
+              { icon: '🌿', label: 'Bis zu 3 Pflanzen', desc: 'Zuhause zum Eigenkonsum' },
+              { icon: '📦', label: 'Bis zu 50 g', desc: 'Zu Hause besitzen' },
+              { icon: '🚶', label: 'Bis zu 25 g', desc: 'In der Öffentlichkeit' },
             ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <span className="text-2xl">{item.icon}</span>
-                <span className="text-xs" style={{ color: '#666' }}>{item.label}</span>
+              <div
+                key={i}
+                className="rounded-xl px-5 py-5 text-center"
+                style={{ background: '#161616', border: '1px solid #1a1a00' }}
+              >
+                <div className="text-3xl mb-2">{item.icon}</div>
+                <div className="font-bold text-sm mb-1" style={{ color: 'var(--gold)' }}>{item.label}</div>
+                <div className="text-xs" style={{ color: '#888' }}>{item.desc}</div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sm leading-relaxed" style={{ color: '#888' }}>
+            Nando erklärt in der Masterclass alle wichtigen Regeln verständlich und direkt. Damit du weißt, was du tust,
+            und keine unnötigen Risiken eingehst. Die Masterclass dient der Aufklärung und stellt keine Rechtsberatung dar.
+          </p>
+        </div>
+      </section>
+
+      {/* ── SOCIAL PROOF / TESTIMONIALS ───────────────────────────────── */}
+      <section
+        id="testimonials"
+        className="px-4 py-20"
+        style={{ background: '#0d0d0d', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
+      >
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <GoldBadge>Community</GoldBadge>
+            <h2
+              className="mt-4 text-3xl md:text-5xl font-black uppercase"
+              style={{ fontFamily: 'var(--font-display), sans-serif' }}
+            >
+              Was Grower sagen
+            </h2>
+            <SectionDivider />
+          </div>
+
+          {/* ⚠️ PLATZHALTER: Echte Testimonials von Nando eintragen — Vorname, Ort, O-Ton (2 bis 3 Sätze) */}
+          <div className="grid md:grid-cols-3 gap-5">
+            {[
+              {
+                name: '[PLATZHALTER: Vorname, Ort]',
+                text: '[PLATZHALTER: Echter O-Ton des Teilnehmers, 2 bis 3 Sätze. Was hat ihm die Session gebracht? Konkret und persönlich, z.B. "Ich hatte keine Ahnung von... Dank Nando weiß ich jetzt..."]',
+              },
+              {
+                name: '[PLATZHALTER: Vorname, Ort]',
+                text: '[PLATZHALTER: Echter O-Ton. Gerne mit einem konkreten Detail oder Ergebnis, das der Teilnehmer nach der Masterclass umgesetzt hat.]',
+              },
+              {
+                name: '[PLATZHALTER: Vorname, Ort]',
+                text: '[PLATZHALTER: Echter O-Ton. Kann kürzer sein, 1 bis 2 Sätze. Hauptsache authentisch und nicht wie Marketing.]',
+              },
+            ].map((t, i) => (
+              <div
+                key={i}
+                className="rounded-xl px-6 py-6"
+                style={{ background: '#111', border: '1px solid #222' }}
+              >
+                <div className="flex mb-3">
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <span key={s} style={{ color: 'var(--gold)', fontSize: 14 }}>&#9733;</span>
+                  ))}
+                </div>
+                <p className="text-sm leading-relaxed mb-4" style={{ color: '#aaa', fontStyle: 'italic' }}>
+                  &quot;{t.text}&quot;
+                </p>
+                <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--gold)' }}>
+                  {t.name}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* ── COUNTDOWN / VERKNAPPUNG ───────────────────────────────────── */}
+      <section
+        id="countdown"
+        className="px-4 py-16 text-center"
+        style={{ background: '#111', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
+      >
+        <div className="max-w-2xl mx-auto">
+          <GoldBadge>Begrenzte Plätze</GoldBadge>
+          <h2
+            className="mt-4 text-2xl md:text-4xl font-black uppercase mb-4"
+            style={{ fontFamily: 'var(--font-display), sans-serif' }}
+          >
+            Anmeldung endet bald
+          </h2>
+          <MasterclassCountdown targetDate={COUNTDOWN_DATE} />
+          <p className="mt-6 text-base" style={{ color: '#ccc' }}>
+            Die Masterclass ist kostenlos. Die Plätze sind begrenzt. Sichere dir deinen jetzt.
+          </p>
+          {/* ⚠️ PLATZHALTER: Konkreten Termin eintragen */}
+          <p className="mt-2 text-sm" style={{ color: '#555' }}>
+            Termin:{' '}
+            <span style={{ color: '#888' }}>
+              [PLATZHALTER: Datum und Uhrzeit eintragen, z.B. &quot;15. August 2026, 20:00 Uhr&quot;]
+            </span>
+          </p>
+          <div className="mt-8">
+            <a
+              href="#anmeldung"
+              className="inline-block px-10 py-4 rounded-lg text-black font-black uppercase tracking-wider text-base transition-all duration-200 hover:brightness-110 active:scale-95"
+              style={{
+                background: 'linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark))',
+                fontFamily: 'var(--font-display), sans-serif',
+                letterSpacing: '0.1em',
+                boxShadow: '0 4px 24px rgba(224,178,58,0.3)',
+              }}
+            >
+              Jetzt kostenlos sichern
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ ───────────────────────────────────────────────────────── */}
       <section
         id="faq"
         className="px-4 py-20"
@@ -472,24 +648,24 @@ export default function MasterclassLanding() {
               className="mt-4 text-3xl md:text-4xl font-black uppercase"
               style={{ fontFamily: 'var(--font-display), sans-serif' }}
             >
-              Haufige Fragen
+              Häufige Fragen
             </h2>
             <SectionDivider />
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {faqs.map((faq, i) => (
               <details
                 key={i}
-                className="rounded-xl group"
+                className="rounded-xl"
                 style={{ background: '#111', border: '1px solid #1e1e1e' }}
               >
                 <summary
                   className="flex justify-between items-center px-6 py-4 cursor-pointer font-semibold text-sm select-none"
                   style={{ listStyle: 'none' }}
                 >
-                  <span>{faq.q}</span>
-                  <span className="ml-4 flex-shrink-0 text-lg" style={{ color: 'var(--gold)' }}>+</span>
+                  <span style={{ color: '#fff' }}>{faq.q}</span>
+                  <span className="ml-4 flex-shrink-0 text-xl" style={{ color: 'var(--gold)' }}>+</span>
                 </summary>
                 <div className="px-6 pb-5">
                   <p className="text-sm leading-relaxed" style={{ color: '#888' }}>{faq.a}</p>
@@ -500,13 +676,13 @@ export default function MasterclassLanding() {
         </div>
       </section>
 
-      {/* FINALER CTA */}
+      {/* ── FINALER CTA + ANMELDEFORMULAR + DSGVO ─────────────────────── */}
       <section
-        id="final-cta"
+        id="anmeldung"
         className="px-4 py-20 text-center"
         style={{ background: 'radial-gradient(ellipse at 50% 100%, #1a1400 0%, var(--black) 70%)' }}
       >
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-lg mx-auto">
           <Image
             src="/logo-transparent.png"
             alt="Straight Autos"
@@ -516,27 +692,52 @@ export default function MasterclassLanding() {
             style={{ objectFit: 'contain' }}
           />
 
+          <GoldBadge>Kostenlos &middot; Begrenzte Plätze</GoldBadge>
           <h2
-            className="text-3xl md:text-5xl font-black uppercase"
+            className="mt-4 text-3xl md:text-5xl font-black uppercase mb-4"
             style={{ fontFamily: 'var(--font-display), sans-serif' }}
           >
-            [PLATZHALTER: Abschluss-Headline, z.B. &quot;Bereit fur deinen besten Grow?&quot;]
+            Melde dich jetzt an.
           </h2>
 
-          <p className="mt-4 mb-10 text-base" style={{ color: '#888' }}>
-            [PLATZHALTER: Kurzer Call-to-Action Text, 1-2 Satze]
+          <p className="mb-8 text-base" style={{ color: '#aaa' }}>
+            Kein Risiko. Keine Kosten. Nur dein erster Schritt zu deinem ersten legalen Grow.
           </p>
 
-          <EmailCapture position="final" />
+          <div
+            className="rounded-2xl px-8 py-10 animate-glow-border"
+            style={{ background: '#111', border: '2px solid var(--gold)' }}
+          >
+            <EmailCapture position="final" showDsgvo={true} />
 
-          <p className="mt-10 text-xs" style={{ color: '#444' }}>
-            Straight Autos by Gypsynando &mdash; Straight Genetics International
-          </p>
-          <div className="mt-4 flex gap-6 justify-center">
-            <a href="/impressum" className="text-xs hover:text-white transition-colors" style={{ color: '#444' }}>Impressum</a>
-            <a href="/datenschutz" className="text-xs hover:text-white transition-colors" style={{ color: '#444' }}>Datenschutz</a>
-            <a href="/agb" className="text-xs hover:text-white transition-colors" style={{ color: '#444' }}>AGB</a>
+            <div className="mt-8 flex gap-6 justify-center flex-wrap">
+              {[
+                '100% kostenlos',
+                'Kein Spam',
+                'Abmeldung jederzeit',
+              ].map((item) => (
+                <div key={item} className="flex items-center gap-2 text-xs" style={{ color: '#666' }}>
+                  <span style={{ color: 'var(--gold)' }}>&#10003;</span>
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
           </div>
+
+          <div className="mt-12 flex gap-6 justify-center flex-wrap">
+            <a href="/impressum" className="text-xs hover:text-white transition-colors" style={{ color: '#444' }}>
+              Impressum
+            </a>
+            <a href="/datenschutz" className="text-xs hover:text-white transition-colors" style={{ color: '#444' }}>
+              Datenschutz
+            </a>
+            <a href="/agb" className="text-xs hover:text-white transition-colors" style={{ color: '#444' }}>
+              AGB
+            </a>
+          </div>
+          <p className="mt-4 text-xs" style={{ color: '#333' }}>
+            Straight Autos by Gypsynando &middot; Straight Genetics International
+          </p>
         </div>
       </section>
 

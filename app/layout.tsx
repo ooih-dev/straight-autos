@@ -11,25 +11,27 @@ const barlowCondensed = Barlow_Condensed({
 })
 
 export const metadata: Metadata = {
-  title: 'Straight Autos Masterclass – [PLATZHALTER Titel]',
-  description: '[PLATZHALTER: Kurzbeschreibung der Masterclass für SEO, ca. 150 Zeichen]',
-  metadataBase: new URL('https://straight-autos.vercel.app'),
+  title: 'Kostenlose Masterclass: Legal Cannabis anbauen in Deutschland — Straight Autos',
+  description:
+    'Nando zeigt dir in einer kostenlosen Live-Masterclass, wie du als Anfänger in Deutschland legal und erfolgreich Cannabis anbaust. 25+ Jahre Erfahrung. Jetzt kostenlos anmelden.',
+  metadataBase: new URL('https://straight-autos-masterclass.vercel.app'),
   icons: {
     icon: '/real-logo-v2.jpg',
     apple: '/real-logo-v2.jpg',
   },
   openGraph: {
-    title: 'Straight Autos Masterclass – [PLATZHALTER Titel]',
-    description: '[PLATZHALTER OG Description]',
+    title: 'Kostenlose Masterclass: Legal Cannabis anbauen in Deutschland',
+    description:
+      'Nando zeigt dir in einer kostenlosen Live-Masterclass, wie du als Anfänger in Deutschland legal und erfolgreich Cannabis anbaust. 25+ Jahre Erfahrung.',
     type: 'website',
     locale: 'de_DE',
     siteName: 'Straight Autos',
     images: [
       {
-        url: 'https://straight-autos.vercel.app/og-image.jpg',
+        url: 'https://straight-autos-masterclass.vercel.app/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Straight Autos Masterclass – Gypsynando',
+        alt: 'Straight Autos Masterclass — Gypsynando',
       },
     ],
   },
