@@ -295,28 +295,36 @@ export default function MasterclassLanding() {
           <GoldBadge>Kostenlose Live-Masterclass</GoldBadge>
         </div>
 
-        {/* "Zum ersten Mal"-Angle — prominent und ehrlich */}
+        {/* Mission-Angle: "Zum allerersten Mal" + Nando als Überbringer, nicht Verkäufer */}
         <p
-          className="hero-animate-2 mt-2 mb-4 text-sm font-semibold uppercase tracking-widest"
+          className="hero-animate-2 mt-2 mb-5 text-sm font-semibold uppercase tracking-widest"
           style={{ color: 'var(--gold)', opacity: 0.85, letterSpacing: '0.15em' }}
         >
-          Zum allerersten Mal offentlich &mdash; sei live dabei.
+          Zum allerersten Mal öffentlich &mdash; sei live dabei.
         </p>
 
         <h1
-          className="hero-animate-2 text-5xl md:text-7xl lg:text-8xl font-black uppercase leading-none mb-4"
+          className="hero-animate-2 text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-tight mb-3"
           style={{ fontFamily: 'var(--font-display), sans-serif', letterSpacing: '0.02em' }}
         >
-          Legal Cannabis<br />
-          <span className="text-gold-gradient">anbauen in Deutschland.</span>
+          Tausende wollen<br />
+          legal anbauen.<br />
+          <span className="text-gold-gradient">Keiner zeigt ihnen wie.</span>
         </h1>
 
         <p
-          className="hero-animate-3 mt-2 text-lg md:text-xl max-w-2xl leading-relaxed mb-8"
+          className="hero-animate-2 text-2xl md:text-4xl font-black uppercase mb-6"
+          style={{ fontFamily: 'var(--font-display), sans-serif', color: 'var(--gold)', letterSpacing: '0.08em' }}
+        >
+          Ich schon.
+        </p>
+
+        <p
+          className="hero-animate-3 text-lg md:text-xl max-w-2xl leading-relaxed mb-8"
           style={{ color: '#ccc' }}
         >
-          Nach 25+ Jahren teilt Nando zum allerersten Mal offentlich sein Wissen.
-          Von der Rechtslage bis zur ersten Ernte. Kostenlos, live und direkt.
+          25+ Jahre Erfahrung &mdash; zum allerersten Mal öffentlich geteilt.
+          Von der Rechtslage bis zur stolzen ersten Ernte. Kostenlos, live, direkt.
         </p>
 
         <div className="hero-animate-3 w-full max-w-md mb-4">
@@ -384,7 +392,7 @@ export default function MasterclassLanding() {
 
           <div className="mt-10 text-center">
             <p className="text-base mb-6" style={{ color: '#888' }}>
-              Genau diese Fragen beantwortet Nando live. Anmelden. Zuhoren. Loslegen.
+              Genau diese Fragen beantwortet Nando live. Anmelden. Zuhören. Loslegen.
             </p>
             <a
               href="#anmeldung"
@@ -451,6 +459,59 @@ export default function MasterclassLanding() {
         </div>
       </section>
 
+      {/* ── MEINE MISSION (Nandos Warum, Ich-Form) ───────────────────── */}
+      <section
+        id="meine-mission"
+        className="px-4 py-20"
+        style={{
+          background: 'radial-gradient(ellipse at 50% 60%, #130f00 0%, #0a0a0a 75%)',
+          borderTop: '1px solid #2a2000',
+          borderBottom: '1px solid #2a2000',
+        }}
+      >
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-10">
+            <GoldBadge>Nandos Warum</GoldBadge>
+            <h2
+              className="mt-4 text-3xl md:text-4xl font-black uppercase"
+              style={{ fontFamily: 'var(--font-display), sans-serif' }}
+            >
+              Meine Mission
+            </h2>
+            <SectionDivider />
+          </div>
+
+          <div
+            className="rounded-2xl px-8 py-10"
+            style={{ background: 'rgba(26,20,0,0.6)', border: '1px solid #2a2000' }}
+          >
+            <div className="space-y-5">
+              <p className="text-lg leading-relaxed" style={{ color: '#e0e0e0' }}>
+                &bdquo;Ich sehe das jeden Tag: Menschen, die anbauen wollen &mdash; und nicht wissen, wo sie anfangen
+                sollen. Welche Sorte? Was darf ich überhaupt? Was brauche ich? Und dann passiert nichts, weil keiner
+                da ist, der es ihnen einfach erklärt.&ldquo;
+              </p>
+              <p className="text-lg leading-relaxed" style={{ color: '#e0e0e0' }}>
+                &bdquo;Ich bin seit über 25 Jahren dabei. Ich habe jeden Fehler selbst gemacht. Ich weiß, was Anfänger
+                wirklich brauchen &mdash; und was ihnen sonst niemand sagt. Diese Masterclass ist meine Antwort
+                darauf.&ldquo;
+              </p>
+              <p className="text-lg leading-relaxed" style={{ color: '#e0e0e0' }}>
+                &bdquo;Ich will der sein, der dich vom ersten unsicheren Schritt bis zum stolzen ersten Ertrag an die
+                Hand nimmt. Nicht als Verkäufer. Als jemand, der selbst dort war &mdash; und weiß, wie sich dieser
+                erste Moment anfühlt.&ldquo;
+              </p>
+            </div>
+            <p
+              className="mt-8 text-base font-bold text-right"
+              style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif', letterSpacing: '0.06em' }}
+            >
+              &mdash; Nando (Gypsynando)
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── ÜBER NANDO ────────────────────────────────────────────────── */}
       <section
         id="ueber-nando"
@@ -486,16 +547,16 @@ export default function MasterclassLanding() {
               </p>
               <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#ccc' }}>
                 <p>
-                  Nando baut seit uber 25 Jahren an. Was er in dieser Zeit gelernt hat, steht in keinem Buch.
+                  Nando baut seit über 25 Jahren an. Was er in dieser Zeit gelernt hat, steht in keinem Buch.
                   Ihn interessiert nicht die Theorie, sondern was wirklich funktioniert.
                 </p>
                 <p>
-                  Mit Straight Autos hat er eine Marke aufgebaut, die Anfanger genau dort abholt, wo sie sind.
-                  Kein Fachjargon, kein Overcomplizieren. Nur das, was zahlt.
+                  Mit Straight Autos hat er eine Marke aufgebaut, die Anfänger genau dort abholt, wo sie sind.
+                  Kein Fachjargon, kein Overcomplizieren. Nur das, was zählt.
                 </p>
                 <p>
-                  Zum allerersten Mal gibt Nando dieses Wissen in einer offentlichen Live-Session weiter.
-                  25 Jahre Erfahrung, eine Session. Das ist die Chance, die er sich selbst damals gewunscht hatte.
+                  Zum allerersten Mal gibt Nando dieses Wissen in einer öffentlichen Live-Session weiter.
+                  25 Jahre Erfahrung, eine Session. Das ist die Chance, die er sich selbst damals gewünscht hatte.
                 </p>
               </div>
 
@@ -519,7 +580,7 @@ export default function MasterclassLanding() {
                     1.&nbsp;Mal
                   </div>
                   <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
-                    Offentliche Session
+                    Öffentliche Session
                   </div>
                 </div>
                 <div className="text-center">
@@ -559,8 +620,8 @@ export default function MasterclassLanding() {
           {/* Warum jetzt? — CanG 2024 + Unsicherheit in DE */}
           <p className="text-base leading-relaxed mb-4" style={{ color: '#ccc' }}>
             Das neue Cannabisgesetz (CanG) ist seit April 2024 in Kraft. Und trotzdem herrscht in Deutschland
-            viel Verwirrung daruber, was jetzt wirklich erlaubt ist und was nicht. Genau deshalb macht Nando
-            diese Masterclass: damit du nicht auf halbgares Halbwissen angewiesen bist, sondern weist, woran du bist.
+            viel Verwirrung darüber, was jetzt wirklich erlaubt ist und was nicht. Genau deshalb macht Nando
+            diese Masterclass: damit du nicht auf halbgares Halbwissen angewiesen bist, sondern weißt, woran du bist.
           </p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#ccc' }}>
@@ -587,8 +648,8 @@ export default function MasterclassLanding() {
           </div>
 
           <p className="text-sm leading-relaxed" style={{ color: '#888' }}>
-            Nando erklart in der Masterclass alle wichtigen Regeln verstandlich und direkt. Damit du weißt, was du tust,
-            und keine unnotigen Risiken eingehst. Die Masterclass dient der Aufklarung und stellt keine Rechtsberatung dar.
+            Nando erklärt in der Masterclass alle wichtigen Regeln verständlich und direkt. Damit du weißt, was du tust,
+            und keine unnötigen Risiken eingehst. Die Masterclass dient der Aufklärung und stellt keine Rechtsberatung dar.
           </p>
         </div>
       </section>
