@@ -8,9 +8,12 @@ import dynamic from 'next/dynamic'
 // ──────────────────────────────────────────────────────────────
 const COUNTDOWN_DATE = '2026-07-31T19:00:00'
 
+const INSTAGRAM_URL = 'https://instagram.com/StraightAutos_gypsynando'
+// Discord-Link: wird eingebaut sobald Nando den echten discord.gg-Invite liefert
+const DISCORD_INVITE = ''  // leer = nicht anzeigen
+
 // PLATZHALTER — von Nando vor Go-Live befüllen:
 // [TERMIN]        Konkretes Datum + Uhrzeit: "31. Juli 2026, 19:00 Uhr" — noch von Nando zu bestätigen
-// [NANDO_FOTO]    public/nando.jpg — echtes Foto von Nando hochladen
 // [TESTIMONIALS]  Drei echte O-Töne mit Vorname + Ort (Abschnitt weiter unten)
 // ──────────────────────────────────────────────────────────────
 
@@ -48,16 +51,32 @@ function CtaButton({ href, children }: { href: string; children: React.ReactNode
   return (
     <a
       href={href}
-      className="inline-block px-10 py-4 rounded-lg text-black font-black uppercase tracking-wider text-base transition-all duration-200 hover:brightness-110 active:scale-95"
+      className="inline-block px-10 py-4 rounded-lg text-black font-black uppercase tracking-wider text-base transition-all duration-200 hover:brightness-110 hover:scale-[1.02] active:scale-95"
       style={{
         background: 'linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark))',
         fontFamily: 'var(--font-display), sans-serif',
         letterSpacing: '0.1em',
-        boxShadow: '0 4px 24px rgba(224,178,58,0.35)',
+        boxShadow: '0 4px 24px rgba(224,178,58,0.40)',
       }}
     >
       {children}
     </a>
+  )
+}
+
+function IgIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width={size} height={size} aria-hidden="true">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+    </svg>
+  )
+}
+
+function DiscordIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width={size} height={size} aria-hidden="true">
+      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.033.055a19.929 19.929 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.13 13.13 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z" />
+    </svg>
   )
 }
 
@@ -102,6 +121,21 @@ function EmailCapture({ position, showDsgvo = true }: { position: string; showDs
           Du bist dabei!
         </p>
         <p className="mt-2 text-sm leading-relaxed" style={{ color: '#aaa' }}>{message}</p>
+        <div className="mt-6 pt-5" style={{ borderTop: '1px solid #2a2a2a' }}>
+          <p className="text-xs mb-3" style={{ color: '#888' }}>Folge uns und bleib auf dem Laufenden:</p>
+          <div className="flex gap-3 justify-center flex-wrap">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all hover:brightness-110"
+              style={{ background: '#1a1a1a', border: '1px solid #444', color: '#e0e0e0', textDecoration: 'none' }}
+            >
+              <IgIcon size={16} />
+              Folge uns auf Instagram
+            </a>
+          </div>
+        </div>
       </div>
     )
   }
@@ -133,7 +167,7 @@ function EmailCapture({ position, showDsgvo = true }: { position: string; showDs
             fontFamily: 'var(--font-display), sans-serif',
             letterSpacing: '0.1em',
             whiteSpace: 'nowrap',
-            boxShadow: '0 4px 20px rgba(224,178,58,0.35)',
+            boxShadow: '0 4px 20px rgba(224,178,58,0.40)',
           }}
         >
           {status === 'loading' ? '...' : 'Jetzt Platz sichern'}
@@ -171,7 +205,7 @@ function EmailCapture({ position, showDsgvo = true }: { position: string; showDs
 
       {!showDsgvo && (
         <p className="mt-2 text-xs text-center" style={{ color: '#555' }}>
-          Kein Spam. Keine Weitergabe.{' '}
+          🔒 Kein Spam. Keine Weitergabe.{' '}
           <a href="/datenschutz" className="underline" style={{ color: '#666' }}>Datenschutz</a>
         </p>
       )}
@@ -251,7 +285,7 @@ export default function MasterclassLanding() {
     },
     {
       q: 'Wann und wie findet die Masterclass statt?',
-      a: 'Die Masterclass findet live online statt, voraussichtlich am 31. Juli 2026 um 19:00 Uhr. Den genauen Zugangslink bekommst du nach deiner Anmeldung per E-Mail.',
+      a: 'Die Masterclass findet live online statt, am 31. Juli 2026 um 19:00 Uhr. Den Zugangslink bekommst du nach deiner Anmeldung per E-Mail.',
     },
     {
       q: 'Sind die Plätze wirklich begrenzt?',
@@ -271,11 +305,11 @@ export default function MasterclassLanding() {
     },
     {
       q: 'Welche Sorte passt zu mir als Anfänger?',
-      a: 'Das ist eine der meistgestellten Fragen und genau darum widmet Nando ihr einen eigenen Block. Autoflower, Feminisiert, Hybrid, du bekommst eine klare Erklärung der Unterschiede und konkrete Empfehlungen für den Start.',
+      a: 'Das ist eine der meistgestellten Fragen und genau darum widmet Nando ihr einen eigenen Block. Autoflower, Feminisiert, Hybrid — du bekommst eine klare Erklärung der Unterschiede und konkrete Empfehlungen für den Start.',
     },
     {
       q: 'Gibt es eine Aufzeichnung, wenn ich nicht live dabei sein kann?',
-      a: '[PLATZHALTER: Nando entscheidet ob eine Aufzeichnung verfügbar sein wird. Empfehlung: Für alle angemeldeten Teilnehmer planen wir eine Aufzeichnung. Live ist aber empfohlen, da es eine Q&A-Runde gibt.]',
+      a: 'Für alle Angemeldeten planen wir eine Aufzeichnung — live dabei sein ist aber empfehlenswert, weil du Fragen direkt stellen kannst. Die Q&A-Runde ist oft der wertvollste Teil.',
     },
   ]
 
@@ -285,7 +319,7 @@ export default function MasterclassLanding() {
       {/* ── HERO ──────────────────────────────────────────────────────── */}
       <section
         id="hero"
-        className="relative flex flex-col items-center justify-center text-center px-4 pt-12 pb-20"
+        className="relative flex flex-col items-center justify-center text-center px-4 pt-10 pb-16"
         style={{
           background: 'radial-gradient(ellipse at 50% 0%, #1a1400 0%, var(--black) 70%)',
           minHeight: '100vh',
@@ -300,31 +334,31 @@ export default function MasterclassLanding() {
           background: 'linear-gradient(90deg, transparent, var(--gold), transparent)',
         }} />
 
-        <div className="hero-animate-1 mb-6">
+        <div className="hero-animate-1 mb-4">
           <Image
             src="/logo-transparent.png"
             alt="Straight Autos"
-            width={100}
-            height={100}
+            width={90}
+            height={90}
             style={{ objectFit: 'contain' }}
             priority
           />
         </div>
 
         <div className="hero-animate-2 mb-2">
-          <GoldBadge>Kostenlose LIVE-Masterclass &middot; Begrenzte Live-Platze</GoldBadge>
+          <GoldBadge>Kostenlose LIVE-Masterclass &middot; Begrenzte Live-Plätze</GoldBadge>
         </div>
 
         {/* Eyebrow: Nandos Kerngedanke */}
         <p
-          className="hero-animate-2 mt-2 mb-5 text-sm font-semibold uppercase tracking-widest"
+          className="hero-animate-2 mt-2 mb-4 text-sm font-semibold uppercase tracking-widest"
           style={{ color: 'var(--gold)', opacity: 0.85, letterSpacing: '0.15em' }}
         >
           Nach 25 Jahren Erfahrung wird es Zeit, dieses Wissen zu teilen.
         </p>
 
         <h1
-          className="hero-animate-2 text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-tight mb-3"
+          className="hero-animate-2 text-3xl md:text-6xl lg:text-7xl font-black uppercase leading-tight mb-2"
           style={{ fontFamily: 'var(--font-display), sans-serif', letterSpacing: '0.02em' }}
         >
           Tausende wollen<br />
@@ -333,40 +367,40 @@ export default function MasterclassLanding() {
         </h1>
 
         <p
-          className="hero-animate-2 text-2xl md:text-4xl font-black uppercase mb-6"
+          className="hero-animate-2 text-2xl md:text-4xl font-black uppercase mb-4"
           style={{ fontFamily: 'var(--font-display), sans-serif', color: 'var(--gold)', letterSpacing: '0.08em' }}
         >
           Ich schon.
         </p>
 
         <p
-          className="hero-animate-3 text-lg md:text-xl max-w-2xl leading-relaxed mb-3"
+          className="hero-animate-3 text-base md:text-xl max-w-2xl leading-relaxed mb-2"
           style={{ color: '#ccc' }}
         >
-          25 Jahre Anbau-Wissen, zum allerersten Mal offentlich geteilt.
+          25 Jahre Anbau-Wissen, zum allerersten Mal öffentlich geteilt.
           Von der Rechtslage bis zur ersten stolzen Ernte.
         </p>
 
         <p
-          className="hero-animate-3 text-base md:text-lg max-w-xl leading-relaxed mb-8 font-semibold"
+          className="hero-animate-3 text-sm md:text-lg max-w-xl leading-relaxed mb-5 font-semibold"
           style={{ color: 'var(--gold)', opacity: 0.9 }}
         >
-          Nur einmal live. Nur am 31. Juli, 19:00 Uhr. Begrenzte Platze.
+          Nur einmal live. Nur am 31. Juli, 19:00 Uhr. Begrenzte Plätze.
         </p>
 
-        <div className="hero-animate-3 w-full max-w-md mb-4">
+        <div className="hero-animate-3 w-full max-w-md mb-3">
           <EmailCapture position="hero" showDsgvo={false} />
         </div>
 
-        <div className="hero-animate-4 flex gap-4 justify-center flex-wrap text-sm mb-6" style={{ color: '#888' }}>
+        <div className="hero-animate-4 flex gap-4 justify-center flex-wrap text-xs mb-4" style={{ color: '#888' }}>
           <span>&#10003; 100% kostenlos</span>
           <span>&#10003; Nur einmal live</span>
-          <span>&#10003; Begrenzte Live-Platze</span>
+          <span>&#10003; Begrenzte Plätze</span>
           <span>&#10003; 25+ Jahre Erfahrung</span>
         </div>
 
         {/* Termin-Chip */}
-        <div className="hero-animate-4 mb-6">
+        <div className="hero-animate-4 mb-5">
           <a
             href="#anmeldung"
             className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-bold transition-all hover:brightness-110"
@@ -401,7 +435,7 @@ export default function MasterclassLanding() {
         </div>
       </section>
 
-      {/* ── KOMMT DIR DAS BEKANNT VOR? (ICP-Angste / Anfanger-Fragen) ─── */}
+      {/* ── KOMMT DIR DAS BEKANNT VOR? (ICP-Ängste / Anfänger-Fragen) ─── */}
       <section
         id="problem"
         className="px-4 py-20"
@@ -442,7 +476,7 @@ export default function MasterclassLanding() {
 
           <div className="mt-10 text-center">
             <p className="text-base mb-6 font-semibold" style={{ color: '#aaa' }}>
-              Genau diese Fragen beantwortet Nando live. Zum allerersten Mal offentlich.
+              Genau diese Fragen beantwortet Nando live. Zum allerersten Mal öffentlich.
             </p>
             <CtaButton href="#anmeldung">Jetzt kostenlosen Platz sichern</CtaButton>
           </div>
@@ -461,7 +495,7 @@ export default function MasterclassLanding() {
           </h2>
           <SectionDivider />
           <p className="mt-4 text-base max-w-xl mx-auto" style={{ color: '#888' }}>
-            Alles, was du fur deinen ersten legalen Grow brauchst. Kompakt. Praxis. Live.
+            Alles, was du für deinen ersten legalen Grow brauchst. Kompakt. Praxis. Live.
             Nichts davon bekommst du so woanders.
           </p>
         </div>
@@ -473,8 +507,8 @@ export default function MasterclassLanding() {
         >
           {[
             { icon: '🎥', label: 'LIVE', desc: 'Online in Echtzeit' },
-            { icon: '👥', label: 'Gruppen-Session', desc: 'Kein 1:1-Gesprach' },
-            { icon: '⏱️', label: 'Ca. 2-3 Stunden', desc: 'inkl. Pause' },
+            { icon: '👥', label: 'Gruppen-Session', desc: 'Kein 1:1-Gespräch' },
+            { icon: '⏱️', label: 'Ca. 2–3 Stunden', desc: 'inkl. Pause' },
             { icon: '💬', label: 'Live-Q&A', desc: 'Fragen direkt stellen' },
           ].map((item, i) => (
             <div key={i} className="flex flex-col items-center text-center min-w-[100px]">
@@ -500,7 +534,7 @@ export default function MasterclassLanding() {
 
         <div className="mt-10 text-center">
           <p className="text-sm mb-6" style={{ color: '#666' }}>
-            31. Juli 2026 &middot; 19:00 Uhr &middot; kostenlos &middot; live &middot; begrenzte Platze
+            31. Juli 2026 &middot; 19:00 Uhr &middot; kostenlos &middot; live &middot; begrenzte Plätze
           </p>
           <CtaButton href="#anmeldung">Jetzt kostenlosen Platz sichern</CtaButton>
         </div>
@@ -518,7 +552,7 @@ export default function MasterclassLanding() {
       >
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <GoldBadge>Das erste Mal. Offentlich.</GoldBadge>
+            <GoldBadge>Das erste Mal. Öffentlich.</GoldBadge>
             <h2
               className="mt-4 text-3xl md:text-4xl font-black uppercase"
               style={{ fontFamily: 'var(--font-display), sans-serif' }}
@@ -535,24 +569,24 @@ export default function MasterclassLanding() {
             <div className="space-y-5">
               <p className="text-lg leading-relaxed" style={{ color: '#e0e0e0' }}>
                 &bdquo;Ich sehe das jeden Tag: Menschen, die anbauen wollen und nicht wissen, wo sie anfangen
-                sollen. Welche Sorte? Was darf ich uberhaupt? Was brauche ich? Und dann passiert nichts, weil keiner
-                da ist, der es ihnen einfach erklart.&ldquo;
+                sollen. Welche Sorte? Was darf ich überhaupt? Was brauche ich? Und dann passiert nichts, weil keiner
+                da ist, der es ihnen einfach erklärt.&ldquo;
               </p>
               <p className="text-lg leading-relaxed" style={{ color: '#e0e0e0' }}>
-                &bdquo;Ich bin seit uber 25 Jahren dabei. Ich habe jeden Fehler selbst gemacht. Ich weiß, was Anfanger
+                &bdquo;Ich bin seit über 25 Jahren dabei. Ich habe jeden Fehler selbst gemacht. Ich weiß, was Anfänger
                 wirklich brauchen, und was ihnen sonst niemand sagt. Diese Masterclass ist meine Antwort darauf.&ldquo;
               </p>
               <p className="text-lg leading-relaxed" style={{ color: '#e0e0e0' }}>
                 &bdquo;Ich will der sein, der dich vom ersten unsicheren Schritt bis zum stolzen ersten Ertrag an die
-                Hand nimmt. Nicht als Verkaufer. Als jemand, der selbst dort war, und weiß, wie sich dieser
-                erste Moment anfuhlt.&ldquo;
+                Hand nimmt. Nicht als Verkäufer. Als jemand, der selbst dort war, und weiß, wie sich dieser
+                erste Moment anfühlt.&ldquo;
               </p>
             </div>
             <p
               className="mt-8 text-base font-bold text-right"
               style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif', letterSpacing: '0.06em' }}
             >
-              Nando (Gypsynando)
+              — Nando (Gypsynando)
             </p>
           </div>
 
@@ -565,94 +599,107 @@ export default function MasterclassLanding() {
         </div>
       </section>
 
-      {/* ── ÜBER NANDO ────────────────────────────────────────────────── */}
+      {/* ── ÜBER NANDO / DAS GESICHT HINTER STRAIGHTAUTOS ─────────────── */}
       <section
         id="ueber-nando"
         className="px-4 py-20"
         style={{ background: '#0d0d0d', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
       >
-        <div className="max-w-4xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-10 items-center">
-            <div className="flex-shrink-0">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <GoldBadge>Das Gesicht hinter StraightAutos</GoldBadge>
+            <h2
+              className="mt-4 text-3xl md:text-5xl font-black uppercase"
+              style={{ fontFamily: 'var(--font-display), sans-serif' }}
+            >
+              Gypsynando
+            </h2>
+            <SectionDivider />
+            <p className="mt-4 text-base max-w-xl mx-auto" style={{ color: '#888' }}>
+              Founder. 25+ Jahre Erfahrung. Dein Trainer für die kostenlose Live-Masterclass.
+            </p>
+          </div>
+
+          <div className="flex flex-col lg:flex-row gap-12 items-center lg:items-start">
+            {/* Portrait */}
+            <div className="flex-shrink-0 mx-auto lg:mx-0">
               <div
-                className="rounded-2xl overflow-hidden relative animate-glow-border"
-                style={{ width: 200, height: 200, border: '2px solid var(--gold)' }}
+                className="relative overflow-hidden rounded-2xl"
+                style={{
+                  width: 'min(400px, 88vw)',
+                  height: 'min(400px, 88vw)',
+                  border: '2px solid var(--gold)',
+                  boxShadow: '0 0 48px rgba(212,175,55,0.28), 0 0 96px rgba(212,175,55,0.10)',
+                }}
               >
-                {/* [NANDO_FOTO] public/nando.jpg — echtes Foto eintragen */}
                 <Image
-                  src="/nando.jpg"
-                  alt="Gypsynando, dein Trainer"
+                  src="/nando-portrait.png"
+                  alt="Gypsynando, Founder von Straight Autos"
                   fill
                   style={{ objectFit: 'cover' }}
+                  sizes="(max-width: 640px) 88vw, 400px"
+                  priority
                 />
               </div>
+              {/* Mentor-Tagline */}
+              <p
+                className="mt-3 text-center text-sm font-semibold"
+                style={{ color: 'var(--gold)', opacity: 0.8, letterSpacing: '0.05em' }}
+              >
+                Der Mentor, dem du dein Grow zeigst.
+              </p>
             </div>
-            <div>
+
+            {/* Bio */}
+            <div className="flex-1">
               <GoldBadge>25 Jahre. Eine Session.</GoldBadge>
-              <h2
-                className="mt-4 text-3xl md:text-4xl font-black uppercase"
+              <h3
+                className="mt-4 text-2xl md:text-3xl font-black uppercase"
                 style={{ fontFamily: 'var(--font-display), sans-serif' }}
               >
                 Gypsynando
-              </h2>
-              <p className="text-sm uppercase tracking-wider mt-1 mb-4" style={{ color: 'var(--gold)' }}>
+              </h3>
+              <p className="text-sm uppercase tracking-wider mt-1 mb-6" style={{ color: 'var(--gold)' }}>
                 Founder Straight Autos &middot; 25+ Jahre Grow-Erfahrung
               </p>
-              <div className="space-y-3 text-sm leading-relaxed" style={{ color: '#ccc' }}>
+              <div className="space-y-4 text-base leading-relaxed" style={{ color: '#ccc' }}>
                 <p>
-                  Nando baut seit uber 25 Jahren an. Was er in dieser Zeit gelernt hat, steht in keinem Buch.
+                  Nando baut seit über 25 Jahren an. Was er in dieser Zeit gelernt hat, steht in keinem Buch.
                   Ihn interessiert nicht die Theorie, sondern was wirklich funktioniert.
                 </p>
                 <p>
-                  Mit Straight Autos hat er eine Marke aufgebaut, die Anfanger genau dort abholt, wo sie sind.
-                  Kein Fachjargon, kein Overcomplizieren. Nur das, was zahlt.
+                  Mit Straight Autos hat er eine Marke aufgebaut, die Anfänger genau dort abholt, wo sie sind.
+                  Kein Fachjargon, kein Überkomplizieren. Nur das, was zählt.
                 </p>
                 <p>
-                  <strong style={{ color: 'var(--gold)' }}>Zum allerersten Mal</strong> gibt Nando dieses Wissen in einer offentlichen Live-Session weiter.
-                  25 Jahre Erfahrung, eine Session. Diese Gelegenheit gibt es so kein zweites Mal.
+                  <strong style={{ color: 'var(--gold)' }}>Zum allerersten Mal</strong> gibt Nando dieses Wissen
+                  in einer öffentlichen Live-Session weiter. 25 Jahre Erfahrung, eine Session. Diese Gelegenheit
+                  gibt es so kein zweites Mal.
                 </p>
               </div>
 
-              <div className="flex gap-8 mt-6">
-                <div className="text-center">
-                  <div
-                    className="text-3xl font-black"
-                    style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
-                  >
-                    25+
+              <div className="flex gap-8 mt-8 flex-wrap">
+                {[
+                  { v: '25+', l: 'Jahre Erfahrung' },
+                  { v: '1. Mal', l: 'Nur einmal live' },
+                  { v: '100%', l: 'Praxis-Fokus' },
+                ].map((s, i) => (
+                  <div key={i} className="text-center">
+                    <div
+                      className="text-3xl font-black"
+                      style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
+                    >
+                      {s.v}
+                    </div>
+                    <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>{s.l}</div>
                   </div>
-                  <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
-                    Jahre Erfahrung
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div
-                    className="text-3xl font-black"
-                    style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
-                  >
-                    1.&nbsp;Mal
-                  </div>
-                  <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
-                    Nur einmal live
-                  </div>
-                </div>
-                <div className="text-center">
-                  <div
-                    className="text-3xl font-black"
-                    style={{ color: 'var(--gold)', fontFamily: 'var(--font-display), sans-serif' }}
-                  >
-                    100%
-                  </div>
-                  <div className="text-xs uppercase tracking-wider mt-1" style={{ color: '#666' }}>
-                    Praxis-Fokus
-                  </div>
-                </div>
+                ))}
+              </div>
+
+              <div className="mt-10">
+                <CtaButton href="#anmeldung">Jetzt kostenlosen Platz sichern</CtaButton>
               </div>
             </div>
-          </div>
-
-          <div className="mt-10 text-center">
-            <CtaButton href="#anmeldung">Jetzt kostenlosen Platz sichern</CtaButton>
           </div>
         </div>
       </section>
@@ -676,12 +723,12 @@ export default function MasterclassLanding() {
         >
           <p className="text-base leading-relaxed mb-4" style={{ color: '#ccc' }}>
             Das neue Cannabisgesetz (CanG) ist seit April 2024 in Kraft. Und trotzdem herrscht in Deutschland
-            viel Verwirrung daruber, was jetzt wirklich erlaubt ist und was nicht. Genau deshalb macht Nando
+            viel Verwirrung darüber, was jetzt wirklich erlaubt ist und was nicht. Genau deshalb macht Nando
             diese Masterclass: damit du nicht auf halbgares Halbwissen angewiesen bist, sondern weißt, woran du bist.
           </p>
 
           <p className="text-base leading-relaxed mb-6" style={{ color: '#ccc' }}>
-            Seit dem CanG durfen Erwachsene in Deutschland zu Hause bis zu 3 Cannabispflanzen zum Eigenkonsum
+            Seit dem CanG dürfen Erwachsene in Deutschland zu Hause bis zu 3 Cannabispflanzen zum Eigenkonsum
             anbauen. Das Gesetz regelt klar, was erlaubt ist und was nicht.
           </p>
 
@@ -689,7 +736,7 @@ export default function MasterclassLanding() {
             {[
               { icon: '🌿', label: 'Bis zu 3 Pflanzen', desc: 'Zuhause zum Eigenkonsum' },
               { icon: '📦', label: 'Bis zu 50 g', desc: 'Zu Hause besitzen' },
-              { icon: '🚶', label: 'Bis zu 25 g', desc: 'In der Offentlichkeit' },
+              { icon: '🚶', label: 'Bis zu 25 g', desc: 'In der Öffentlichkeit' },
             ].map((item, i) => (
               <div
                 key={i}
@@ -704,8 +751,8 @@ export default function MasterclassLanding() {
           </div>
 
           <p className="text-sm leading-relaxed" style={{ color: '#888' }}>
-            Nando erklart in der Masterclass alle wichtigen Regeln verstandlich und direkt. Damit du weißt, was du tust,
-            und keine unnötigen Risiken eingehst. Die Masterclass dient der Aufklarung und stellt keine Rechtsberatung dar.
+            Nando erklärt in der Masterclass alle wichtigen Regeln verständlich und direkt. Damit du weißt, was du tust,
+            und keine unnötigen Risiken eingehst. Die Masterclass dient der Aufklärung und stellt keine Rechtsberatung dar.
           </p>
         </div>
 
@@ -714,56 +761,61 @@ export default function MasterclassLanding() {
         </div>
       </section>
 
-      {/* ── SOCIAL PROOF / TESTIMONIALS ───────────────────────────────── */}
+      {/* ── WARUM JETZT ANMELDEN — TRUST SECTION ─────────────────────── */}
       <section
-        id="testimonials"
+        id="trust"
         className="px-4 py-20"
         style={{ background: '#0d0d0d', borderTop: '1px solid #1a1a1a', borderBottom: '1px solid #1a1a1a' }}
       >
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
-            <GoldBadge>Community</GoldBadge>
+            <GoldBadge>Warum früh dabei sein?</GoldBadge>
             <h2
               className="mt-4 text-3xl md:text-5xl font-black uppercase"
               style={{ fontFamily: 'var(--font-display), sans-serif' }}
             >
-              Was Grower sagen
+              Kein zweites Mal
             </h2>
             <SectionDivider />
+            <p className="mt-4 text-base max-w-xl mx-auto" style={{ color: '#888' }}>
+              Diese Session findet genau einmal statt. Live, kostenlos, mit persönlicher Q&A.
+              Danach kommt sie in dieser Form nicht wieder.
+            </p>
           </div>
 
-          {/* ⚠️ PLATZHALTER: Echte Testimonials von Nando eintragen */}
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 gap-5">
             {[
               {
-                name: '[PLATZHALTER: Vorname, Ort]',
-                text: '[PLATZHALTER: Echter O-Ton des Teilnehmers, 2 bis 3 Satze. Was hat ihm die Session gebracht? Konkret und personlich, z.B. "Ich hatte keine Ahnung von... Dank Nando weiß ich jetzt..."]',
+                icon: '🎯',
+                title: '100% kostenlos & unverbindlich',
+                text: 'Kein Haken, keine versteckten Kosten. Du meldest dich an, bekommst den Link, und bist live dabei.',
               },
               {
-                name: '[PLATZHALTER: Vorname, Ort]',
-                text: '[PLATZHALTER: Echter O-Ton. Gerne mit einem konkreten Detail oder Ergebnis, das der Teilnehmer nach der Masterclass umgesetzt hat.]',
+                icon: '⚡',
+                title: 'Nur einmal live',
+                text: 'Diese Masterclass gibt es nur am 31. Juli, 19:00 Uhr. Was du live erlebst — die Q&A, die Energie, Nandos direkte Antworten — ist einmalig.',
               },
               {
-                name: '[PLATZHALTER: Vorname, Ort]',
-                text: '[PLATZHALTER: Echter O-Ton. Kann kurzer sein, 1 bis 2 Satze. Hauptsache authentisch und nicht wie Marketing.]',
+                icon: '🔒',
+                title: 'Begrenzte Plätze',
+                text: 'Live-Sessions sind auf eine begrenzte Teilnehmerzahl ausgelegt, damit Nando wirklich auf Fragen eingehen kann. Früh anmelden lohnt sich.',
               },
-            ].map((t, i) => (
+              {
+                icon: '💬',
+                title: 'Deine Fragen, live beantwortet',
+                text: 'Nando beantwortet deine Fragen in Echtzeit. Das ist kein aufgezeichneter Kurs — du bist mittendrin, nicht dabei.',
+              },
+            ].map((item, i) => (
               <div
                 key={i}
-                className="rounded-xl px-6 py-6"
+                className="rounded-xl px-6 py-6 flex gap-4"
                 style={{ background: '#111', border: '1px solid #222' }}
               >
-                <div className="flex mb-3">
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <span key={s} style={{ color: 'var(--gold)', fontSize: 14 }}>&#9733;</span>
-                  ))}
+                <span className="text-3xl flex-shrink-0">{item.icon}</span>
+                <div>
+                  <h3 className="font-bold text-base mb-2" style={{ color: 'var(--gold)' }}>{item.title}</h3>
+                  <p className="text-sm leading-relaxed" style={{ color: '#aaa' }}>{item.text}</p>
                 </div>
-                <p className="text-sm leading-relaxed mb-4" style={{ color: '#aaa', fontStyle: 'italic' }}>
-                  &quot;{t.text}&quot;
-                </p>
-                <p className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--gold)' }}>
-                  {t.name}
-                </p>
               </div>
             ))}
           </div>
@@ -781,7 +833,7 @@ export default function MasterclassLanding() {
         style={{ background: '#111', borderTop: '2px solid #2e2000', borderBottom: '2px solid #2e2000' }}
       >
         <div className="max-w-2xl mx-auto">
-          <GoldBadge>Begrenzte Platze &middot; Nur einmal live</GoldBadge>
+          <GoldBadge>Begrenzte Plätze &middot; Nur einmal live</GoldBadge>
           <h2
             className="mt-4 text-3xl md:text-5xl font-black uppercase mb-2"
             style={{ fontFamily: 'var(--font-display), sans-serif' }}
@@ -789,21 +841,19 @@ export default function MasterclassLanding() {
             31. Juli. 19:00 Uhr.
           </h2>
           <p className="mb-2 text-base font-semibold uppercase tracking-widest" style={{ color: 'var(--gold)', opacity: 0.8 }}>
-            Wenn Nando zum allerersten Mal offentlich teilt
+            Wenn Nando zum allerersten Mal öffentlich teilt
           </p>
           <p className="mb-8 text-sm" style={{ color: '#666' }}>
             Die Masterclass startet in ...
           </p>
           <MasterclassCountdown targetDate={COUNTDOWN_DATE} />
-          {/* [TERMIN] — 31. Juli 2026, 19:00 Uhr — noch von Nando zu bestätigen */}
           <div className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl" style={{ background: '#1a1200', border: '1px solid #2e2000' }}>
             <span style={{ fontSize: '1.1em' }}>&#128197;</span>
             <span className="text-base font-bold" style={{ color: '#fff' }}>31. Juli 2026</span>
             <span className="text-base font-bold" style={{ color: 'var(--gold)' }}>19:00 Uhr</span>
-            <span className="text-xs" style={{ color: '#666' }}>(Termin noch zu bestatigen)</span>
           </div>
           <p className="mt-4 text-base font-semibold" style={{ color: '#ccc' }}>
-            Kostenlos. Live. Mit Q&A. Die Platze sind begrenzt. Danach gibt es keine zweite Chance.
+            Kostenlos. Live. Mit Q&A. Die Plätze sind begrenzt. Danach gibt es keine zweite Chance.
           </p>
           <div className="mt-8">
             <CtaButton href="#anmeldung">Jetzt kostenlosen Platz sichern</CtaButton>
@@ -824,7 +874,7 @@ export default function MasterclassLanding() {
               className="mt-4 text-3xl md:text-4xl font-black uppercase"
               style={{ fontFamily: 'var(--font-display), sans-serif' }}
             >
-              Haufige Fragen
+              Häufige Fragen
             </h2>
             <SectionDivider />
           </div>
@@ -868,7 +918,7 @@ export default function MasterclassLanding() {
             style={{ objectFit: 'contain' }}
           />
 
-          <GoldBadge>Kostenlos &middot; Nur einmal live &middot; Begrenzte Platze</GoldBadge>
+          <GoldBadge>Kostenlos &middot; Nur einmal live &middot; Begrenzte Plätze</GoldBadge>
           <h2
             className="mt-4 text-3xl md:text-5xl font-black uppercase mb-4"
             style={{ fontFamily: 'var(--font-display), sans-serif' }}
@@ -882,7 +932,7 @@ export default function MasterclassLanding() {
 
           <p className="mb-8 text-base" style={{ color: '#aaa' }}>
             Diese Live-Session gibt es nur einmal. Gratis. 2 bis 3 Stunden Praxis-Wissen pur.
-            Nando beantwortet deine Fragen direkt. Melde dich jetzt an, bevor alle Platze weg sind.
+            Nando beantwortet deine Fragen direkt. Melde dich jetzt an, bevor alle Plätze weg sind.
           </p>
 
           <div
@@ -895,7 +945,7 @@ export default function MasterclassLanding() {
               {[
                 '100% kostenlos',
                 'Nur einmal live',
-                'Begrenzte Platze',
+                'Begrenzte Plätze',
                 'Kein Spam',
                 'Abmeldung jederzeit',
               ].map((item) => (
@@ -916,6 +966,18 @@ export default function MasterclassLanding() {
             </a>
             <a href="/agb" className="text-xs hover:text-white transition-colors" style={{ color: '#444' }}>
               AGB
+            </a>
+          </div>
+          <div className="mt-4 flex gap-5 justify-center">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all hover:brightness-110"
+              style={{ background: '#1a1a1a', border: '1px solid #333', color: '#e0e0e0', textDecoration: 'none' }}
+            >
+              <IgIcon size={14} />
+              Instagram @StraightAutos_gypsynando
             </a>
           </div>
           <p className="mt-4 text-xs" style={{ color: '#333' }}>
